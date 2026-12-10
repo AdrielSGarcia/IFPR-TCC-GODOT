@@ -1,0 +1,86 @@
+[
+ {
+  "rotulo": "tcc_k1",
+  "salas": 400,
+  "trocas": [
+   [
+    "pcg/pcg_core.gd",
+    "CANDIDATOS_PADRAO",
+    1
+   ]
+  ]
+ },
+ {
+  "rotulo": "tcc_k5",
+  "salas": 400,
+  "trocas": [
+   [
+    "pcg/pcg_core.gd",
+    "CANDIDATOS_PADRAO",
+    5
+   ]
+  ]
+ },
+ {
+  "rotulo": "tcc_k15",
+  "salas": 400,
+  "trocas": [
+   [
+    "pcg/pcg_core.gd",
+    "CANDIDATOS_PADRAO",
+    15
+   ]
+  ]
+ },
+ {
+  "rotulo": "tcc_k50",
+  "salas": 400,
+  "trocas": [
+   [
+    "pcg/pcg_core.gd",
+    "CANDIDATOS_PADRAO",
+    50
+   ]
+  ]
+ },
+ {
+  "rotulo": "tcc_bioma_clareira",
+  "bioma": "clareira",
+  "salas": 400
+ },
+ {
+  "rotulo": "tcc_bioma_outono",
+  "bioma": "outono",
+  "salas": 400
+ },
+ {
+  "rotulo": "tcc_bioma_inverno",
+  "bioma": "inverno",
+  "salas": 400
+ },
+ {
+  "rotulo": "tcc_bioma_seco",
+  "bioma": "seco",
+  "salas": 400
+ },
+ {
+  "rotulo": "tcc_bioma_pantano",
+  "bioma": "pantano",
+  "salas": 400
+ },
+ {
+  "rotulo": "tcc_forma_L_NE",
+  "forma": "L_NE",
+  "salas": 400
+ },
+ {
+  "rotulo": "tcc_forma_T_N",
+  "forma": "T_N",
+  "salas": 400
+ },
+ {
+  "rotulo": "tcc_forma_cruz",
+  "forma": "cruz",
+  "salas": 400
+ }
+]

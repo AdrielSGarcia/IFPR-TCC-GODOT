@@ -1,0 +1,36 @@
+# Cache de importação da Godot: regenerado automaticamente ao abrir o projeto.
+.godot/
+
+# Dependências de Node (mermaid-cli e docx). São ~507 MB e reinstaláveis
+# com `npm install`; o mermaid ainda baixa um Chromium próprio à parte.
+node_modules/
+package-lock.json
+
+# Subprodutos de compilação do LaTeX.
+*.aux
+*.log
+*.out
+*.toc
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+
+# Conversões temporárias do LibreOffice.
+.~lock.*#
+
+# Instantâneos do código gerados por export_godot*.py, para contexto de IA.
+# NÃO são documentação: envelhecem em dias e descrevem um projeto que já mudou.
+# Foi exatamente assim que 74 KB de despejos de junho sobreviveram até outubro.
+# Mantenha-os fora do versionamento; regenere quando precisar.
+contexto_projeto_godot.txt
+todos_os_scripts.txt
+transcrito.txt
+
+# Scripts descartáveis de diagnóstico (e os .uid que a Godot gera para eles).
+_*_temp.gd
+_*_temp.gd.uid
+
+# Executáveis exportados (até 106 MB): vão para a seção Releases do GitHub.
+build/

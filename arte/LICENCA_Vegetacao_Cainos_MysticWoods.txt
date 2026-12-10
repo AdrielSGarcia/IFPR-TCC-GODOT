@@ -1,0 +1,14 @@
+Pacotes de Vegetação e Objetos de Cenário (Top-down_Tileset_32x32.png e arte/biomas/*/vegetacao.png)
+
+1. Pixel Art Top Down - Basic
+Autor: Cainos
+URL: https://cainos.itch.io/pixel-art-top-down-basic
+Licença: Gratuito para uso pessoal, acadêmico e comercial (CC0 / Free License declarada na página oficial do autor).
+Declaração do autor: "You are free to use the assets in personal or commercial projects."
+Elementos utilizados: Árvores silvestres (colunas 14 e 18), arbusto florido (26,4), monólito de pedra (28,4), aglomerado de rochas (30,2) e pilar de pedra (30,4), harmonizados para a paleta do terreno por ferramentas/gerar_artes_melhoradas.py.
+
+2. Mystic Woods - 16x16 Pixel Art Asset Pack (Free Version)
+Autor: Game Endeavor
+URL: https://game-endeavor.itch.io/mystic-woods
+Licença: Gratuito para projetos não-comerciais, acadêmicos e comerciais (com atribuição a Game Endeavor).
+Elementos utilizados: Carvalho frondoso (22,0), arbustos (26,0 e 30,0), pedras (28,0 e 28,2) e toco de árvore (26,2), harmonizados para a paleta do terreno por ferramentas/gerar_artes_melhoradas.py.

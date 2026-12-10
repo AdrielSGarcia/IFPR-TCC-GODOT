@@ -1,0 +1,26 @@
+TAXA DE CONVERGÊNCIA DO GERADOR
+400 salas x 15 candidatos = 6000 candidatos avaliados (24.4 s)
+
+Taxa de aprovação por candidato
+  viáveis: 5857 de 6000  =  97.6%   (IC 95%: 97.2% a 98.0%)
+
+Restrições rígidas violadas (um candidato pode violar mais de uma)
+  poucas_arvores         143 candidatos  (2.4%)
+
+Convergência por sala, com o orçamento de 15 candidatos
+  candidato retido viável: 400 de 400 salas  =  100.00%   (IC 95%: 99.05% a 100.00%)
+  candidatos até o 1º viável: média 1.03, pior caso 2
+
+Convergência em função do orçamento: medida x prevista por 1 - (1 - p)^k
+    k   medida    prevista
+    1    97.00%    97.62%
+    2   100.00%    99.94%
+    3   100.00%   100.00%
+    5   100.00%   100.00%
+   10   100.00%   100.00%
+   15   100.00%   100.00%
+
+Taxa de aprovação por número de saídas da sala
+  2 saídas: 98.4%  (2953 de 3000)
+  3 saídas: 96.7%  (1451 de 1500)
+  4 saídas: 96.9%  (1453 de 1500)

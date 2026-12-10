@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://entidades/item_cura.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://bn1ndu15aes1q" path="res://pocoes.png" id="2_pocoes"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pocao"]
+atlas = ExtResource("2_pocoes")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_item"]
+radius = 11.0
+
+[node name="ItemCura" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_item")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -2)
+texture = SubResource("AtlasTexture_pocao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_item")
+
+[node name="Aviso" type="Label" parent="."]
+z_index = 90
+offset_left = -34.0
+offset_top = -30.0
+offset_right = 34.0
+offset_bottom = -14.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 10
+text = "E: curar"
+horizontal_alignment = 1

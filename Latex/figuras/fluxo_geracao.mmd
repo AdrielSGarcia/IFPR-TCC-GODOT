@@ -1,0 +1,35 @@
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 40, "padding": 10}}}%%
+flowchart LR
+    subgraph N1["<b>MASMORRA</b>: uma vez por partida"]
+        direction TB
+        INI(["<b>Início</b>: nova partida"])
+        M1["<b>1. Expandir a masmorra</b><br/>o tronco sai da entrada;<br/>ramos laterais de 3 a 7 salas<br/>saem do tronco"]
+        M2["<b>2. Avaliar a profundidade</b><br/>busca em largura<br/>a partir da entrada"]
+        M3["<b>3. Escolher a sala final</b><br/>a mais distante<br/>recebe o chefe"]
+        INI --> M1 --> M2 --> M3
+    end
+
+    subgraph N2["<b>SALA</b>: a cada visita"]
+        direction TB
+        S1["<b>1. Sortear um candidato</b><br/>Simplex Noise, formato,<br/>trilhas e vegetação"]
+        S2["<b>2. Atribuir a nota</b><br/>saídas alcançáveis,<br/>árvores e pedras"]
+        S3{"<b>15<br/>candidatos?</b>"}
+        S4["<b>3. Montar a sala</b><br/>o candidato de maior nota<br/>e as entidades"]
+        FIM(["<b>Fim</b>: sala pronta<br/>(a próxima sala visitada<br/>volta ao passo 1)"])
+        S1 --> S2 --> S3
+        S3 -- "não" --> S1
+        S3 -- "sim" --> S4 --> FIM
+    end
+
+    N1 --> N2
+
+    classDef ini fill:#dbe4ff,stroke:#3b5bdb,stroke-width:2px,color:#1b2a4e
+    classDef dec fill:#ffe8cc,stroke:#e8590c,stroke-width:2px,color:#5c2c06
+    classDef fim fill:#c3fae8,stroke:#0ca678,stroke-width:2px,color:#0b4a3a
+    classDef term fill:#343a40,stroke:#212529,stroke-width:2px,color:#ffffff
+    class M1,M2,S1,S2 ini
+    class S3 dec
+    class M3,S4 fim
+    class INI,FIM term
+    style N1 fill:#f8f9fa,stroke:#adb5bd
+    style N2 fill:#f8f9fa,stroke:#adb5bd

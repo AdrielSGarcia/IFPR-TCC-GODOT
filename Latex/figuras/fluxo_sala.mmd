@@ -1,0 +1,20 @@
+flowchart LR
+    S0["<b>1 · SORTEAR CANDIDATO</b><br/>Simplex Noise + fatiamento<br/>Recortar forma (Ret., L, T, Cruz)<br/>Lagos, trilhas das saídas e vegetação com<br/>reserva espacial (−2)"]
+    F2["<b>2 · AVALIAR APTIDÃO F(M)</b><br/>F(M) = F_árv + F_ent − P_rígidas<br/>Rígidas: saídas BFS (−5000),<br/>cobertura ≥ 95%, entulho na grama,<br/>mín. árvores. Flexíveis: faixa ideal"]
+    D1["<b>3 · COMPARAR</b><br/>F(M_i) > F* acumulado?<br/>Sim: retém como melhor F*<br/>Não: descarta o candidato"]
+    C1{"<b>4</b><br/>Os 15<br/>candidatos já<br/>foram<br/>avaliados?"}
+    R1["<b>5 · MATERIALIZAR</b><br/>Autotiling de 8 bits (47 peças)<br/>Construir AStarGrid2D ponderado<br/>Instanciar entidades fora da copa (−2)<br/>com perfis modulados por profundidade"]
+    R4(["SALA<br/>PRONTA"])
+
+    S0 --> F2 --> D1 --> C1
+    C1 -- "não: sortear outro candidato, SEM herança do anterior" --> S0
+    C1 -- "sim" --> R1 --> R4
+
+    classDef ini fill:#dbe4ff,stroke:#3b5bdb,stroke-width:2px,color:#1b2a4e
+    classDef apt fill:#ffe8cc,stroke:#e8590c,stroke-width:2px,color:#5c2c06
+    classDef dec fill:#ffd8a8,stroke:#e8590c,stroke-width:2px,color:#5c2c06
+    classDef fim fill:#c3fae8,stroke:#0ca678,stroke-width:3px,color:#0b4a3a
+    class S0,R1 ini
+    class F2,D1 apt
+    class C1 dec
+    class R4 fim

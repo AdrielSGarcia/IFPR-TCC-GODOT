@@ -1,0 +1,41 @@
+Avatar do jogador — raposa de 8 direções
+========================================
+
+Origem  : arte/FoxCharacter/  (ver LEIA-ME.txt dentro da pasta)
+Derivado: arte/avatar_*.png, montados por ferramentas/montar_avatar.py
+
+Base: "8-direction Top Down Character", de Gamekrazzy
+      https://gamekrazzy.itch.io/8-direction-top-down-character
+      Preço: gratuito ("name your own price", sem cobrança obrigatória)
+
+A conversão para raposa (paleta, orelhas, rabo) foi feita pelo script
+foxify.py incluído na pasta. A espada em Weapon/ é do pacote original,
+sem alteração.
+
+LICENÇA: DOMÍNIO PÚBLICO, por declaração do autor
+-------------------------------------------------
+O pacote não traz arquivo de licença, e o campo de licença da página no
+itch.io está vazio. O autor declarou os termos de uso nos COMENTÁRIOS da
+própria página:
+
+  "I published this with no intention of being credited at all, so it's
+   Public Domain, and you are free to use it for whatever you want."
+
+E, sobre atribuição:
+
+  "while most content I publish would be CC BY, I published this with no
+   intention of being credited at all, so it's Public Domain"
+  "That said, if you feel the need to credit me, that would be awesome!"
+
+Consequências para este projeto:
+  - uso, modificação (a conversão em raposa) e redistribuição permitidos;
+  - uso comercial permitido;
+  - crédito NÃO obrigatório — mas é dado mesmo assim, no README, porque o
+    autor disse que gostaria.
+
+Conferido em 14/10/2026 na página acima.
+
+CUIDADO: a declaração está num comentário, que o autor pode editar ou
+apagar. Antes de entregar ou publicar o trabalho, vale guardar uma prova
+dela — uma captura de tela da página com o comentário visível, salva ao
+lado deste arquivo, ou uma cópia arquivada em web.archive.org.

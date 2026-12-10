@@ -1,0 +1,240 @@
+01 sala      a1f91db390bf
+01 espaco    135bf7ce2b26
+01 entidades 9728a485e855
+01 candidato 410a1e82f134  aptidao=97.0
+01 replay    6d177bf3305c  eventos=67
+01 grafo     e21cae1a552c
+02 sala      e30805758b46
+02 espaco    cc579078d0e9
+02 entidades a6f6c4f5f57d
+02 candidato 99838c630cf2  aptidao=78.0
+02 replay    08e14f010770  eventos=61
+02 grafo     7817265ab682
+03 sala      304a62787246
+03 espaco    fd6b92596573
+03 entidades 64732264619d
+03 candidato 2fc0a8314d57  aptidao=121.0
+03 replay    39faafa31f43  eventos=68
+03 grafo     8087931c7856
+04 sala      1b3e3b881573
+04 espaco    961ca8edd0d9
+04 entidades bb4635e3261d
+04 candidato 83778fb75215  aptidao=87.0
+04 replay    a4a7f7974357  eventos=59
+04 grafo     ed988b0aac84
+05 sala      90ac6eb6ef6e
+05 espaco    d4db6e1a2cce
+05 entidades dbb122f0d731
+05 candidato 8fb258d40b67  aptidao=106.0
+05 replay    4c80a9b3cfa5  eventos=62
+05 grafo     4b38c8f72818
+06 sala      e39065c83387
+06 espaco    e7bee0bcf249
+06 entidades 922380523b06
+06 candidato 830c94a15770  aptidao=98.0
+06 replay    19f2dca9a63f  eventos=60
+06 grafo     505154e3574f
+07 sala      709d9a82991f
+07 espaco    000aab5b1279
+07 entidades bb62c9325463
+07 candidato 5fceed3d9a4b  aptidao=91.0
+07 replay    ea3a17f2e190  eventos=67
+07 grafo     65adaaaa45a1
+08 sala      6ff2273a330f
+08 espaco    925f92f4f207
+08 entidades 1c672f0498c2
+08 candidato f138d76a64cb  aptidao=76.0
+08 replay    9187fc6be929  eventos=61
+08 grafo     55a677303269
+09 sala      749381b00222
+09 espaco    a42f89743301
+09 entidades 405c391e3ff4
+09 candidato 562a09a38a4a  aptidao=59.0
+09 replay    e81cfbbc4a56  eventos=61
+09 grafo     5ffeee2b291b
+10 sala      b1df65d4a0e4
+10 espaco    a1e350271754
+10 entidades d7b4d0aae342
+10 candidato a98bdf8846bf  aptidao=106.0
+10 replay    25f9b427120c  eventos=65
+10 grafo     c3f0e3bc258a
+11 sala      f9759f4de392
+11 espaco    f9967fed04fa
+11 entidades 74b7e9180254
+11 candidato 2aa209845732  aptidao=93.0
+11 replay    eed69d56fedb  eventos=64
+11 grafo     e8e95e8fea0c
+12 sala      b24dc3405ec9
+12 espaco    d8806e416bea
+12 entidades d3b05641f00e
+12 candidato 0046f08aafff  aptidao=76.0
+12 replay    f9340a7c52fc  eventos=63
+12 grafo     6f24b20e06b9
+13 sala      5c1cd1cdcf66
+13 espaco    22022fa0e22e
+13 entidades 0e819fba0b37
+13 candidato 01e67d08cdfa  aptidao=72.0
+13 replay    97477768e556  eventos=56
+13 grafo     1922230f323a
+14 sala      d0b15bb12b6b
+14 espaco    5a7516eceb5c
+14 entidades c6b91e149208
+14 candidato f47dace81be0  aptidao=87.0
+14 replay    36ce3afb7ce0  eventos=58
+14 grafo     267512e173a9
+15 sala      7480406ecefa
+15 espaco    e8d7099eeb47
+15 entidades e733ae2ad576
+15 candidato ea6a889a6e36  aptidao=72.0
+15 replay    2827e630feaf  eventos=62
+15 grafo     b97c9a6a11d9
+16 sala      2d9aa06dc173
+16 espaco    85ffc62302f5
+16 entidades 1c672f0498c2
+16 candidato 203eb017002a  aptidao=74.0
+16 replay    d71f959f3235  eventos=61
+16 grafo     4f574cf4afd3
+17 sala      79e2d5de0efa
+17 espaco    4c411cf9d92f
+17 entidades d0945d41e255
+17 candidato 32c28215204d  aptidao=108.0
+17 replay    91343e7d68c4  eventos=64
+17 grafo     b44254389723
+18 sala      52ba5b1a631b
+18 espaco    cbe7ab94e662
+18 entidades fb3efb761e27
+18 candidato 5f251b6c8cdb  aptidao=112.0
+18 replay    0f6dd983d0eb  eventos=65
+18 grafo     f85e96f9f05d
+19 sala      b5b2a213a707
+19 espaco    e360cb58fd9f
+19 entidades 6c54d696640d
+19 candidato fdd617537623  aptidao=104.0
+19 replay    e78b3095f972  eventos=66
+19 grafo     075ea5ada66a
+20 sala      b2da036c4525
+20 espaco    6e9c69d6714b
+20 entidades 192b50feaf57
+20 candidato 41b2b9423a66  aptidao=93.0
+20 replay    7eda17f3cd07  eventos=64
+20 grafo     285a976061e1
+21 sala      5ac0a449cf78
+21 espaco    9a5cf62e70db
+21 entidades 7d3f6fde9be8
+21 candidato bfa1ec4ed82c  aptidao=78.0
+21 replay    7741afa1c3f9  eventos=61
+21 grafo     64168366a590
+22 sala      69fea5b6bc44
+22 espaco    d06aa8dc7f9c
+22 entidades 98626915f7c1
+22 candidato 8489bce7aba3  aptidao=99.0
+22 replay    45a2566e8f6e  eventos=70
+22 grafo     0de9ed66822f
+23 sala      91addea6bd2d
+23 espaco    e8bda068b6c4
+23 entidades b0e95ae25541
+23 candidato 500040f7f225  aptidao=87.0
+23 replay    912c5fe8e66a  eventos=60
+23 grafo     65829790af4e
+24 sala      bb8998abe7b5
+24 espaco    a2868b94a450
+24 entidades 8a024402cf05
+24 candidato 94562afc4416  aptidao=25.0
+24 replay    dcf2bc5c9f3d  eventos=71
+24 grafo     0e9264c58d12
+25 sala      5eb7df4acd05
+25 espaco    accb36a187ae
+25 entidades 31e6327f00b1
+25 candidato 1109259d3875  aptidao=87.0
+25 replay    69c82e91c553  eventos=59
+25 grafo     841f1141794d
+26 sala      84dafd14a41a
+26 espaco    b2f434307115
+26 entidades 6f9205fdec7c
+26 candidato 51a070d25195  aptidao=78.0
+26 replay    5e668d53f23b  eventos=59
+26 grafo     2ce2e346c8ef
+27 sala      46cbf321d678
+27 espaco    1fda2a61c251
+27 entidades a921e32ae2c5
+27 candidato b521c549c5f9  aptidao=53.0
+27 replay    7f4be37c35bc  eventos=56
+27 grafo     89b24c442df3
+28 sala      f80fb74d62ca
+28 espaco    aa06ccedaead
+28 entidades a2fc8cf49465
+28 candidato d7225e9fece1  aptidao=91.0
+28 replay    af5abe3e2b08  eventos=62
+28 grafo     1005bcab6e65
+29 sala      ff5f45119faa
+29 espaco    9237334df231
+29 entidades 1c672f0498c2
+29 candidato 0a57133f6229  aptidao=87.0
+29 replay    0ceab85b4320  eventos=60
+29 grafo     55a00d1fa32d
+30 sala      cf5e927b50d1
+30 espaco    4095557c9373
+30 entidades fa16d8462fb4
+30 candidato 8ee87cdcdacb  aptidao=127.0
+30 replay    40a40a969f8c  eventos=65
+30 grafo     35e8515b6362
+31 sala      a6cd4f428782
+31 espaco    620a433f115a
+31 entidades 5061536a3cc8
+31 candidato 2a0b8d0c33b3  aptidao=127.0
+31 replay    577ed8832965  eventos=68
+31 grafo     b29b857df76a
+32 sala      ff6aff7c7101
+32 espaco    4e3635b20bc3
+32 entidades 37e21bcd454d
+32 candidato 9dc53e3502d5  aptidao=76.0
+32 replay    57cdcb50ba7e  eventos=57
+32 grafo     df829c1f530a
+33 sala      d5c8ead3e3de
+33 espaco    ff93744a7982
+33 entidades 1c672f0498c2
+33 candidato 71177933ce1d  aptidao=-988.0
+33 replay    ef362d114d77  eventos=57
+33 grafo     f98b3a3a9d82
+34 sala      47db42f5cc5e
+34 espaco    ca29db2a8d8c
+34 entidades d9f04d1b2e5d
+34 candidato e329d4c7a407  aptidao=102.0
+34 replay    92fc89f03554  eventos=66
+34 grafo     5e74767f0b2a
+35 sala      ca3e39075497
+35 espaco    2aba55f29bc5
+35 entidades 7511dd550947
+35 candidato 49f6eb818378  aptidao=89.0
+35 replay    9090c0e34580  eventos=61
+35 grafo     d783cb6682ea
+36 sala      66b2e4be16f5
+36 espaco    d5208559d583
+36 entidades 09fb906526cf
+36 candidato 79c896ea7658  aptidao=63.0
+36 replay    5eeed2369f7b  eventos=60
+36 grafo     42c9536277cc
+37 sala      67736e949ff7
+37 espaco    50059e0c709a
+37 entidades a27c5e1dae5d
+37 candidato d298eea7504b  aptidao=112.0
+37 replay    21b1d6dbf6b4  eventos=69
+37 grafo     1eeb22d5ada6
+38 sala      48fc9a8cbc79
+38 espaco    1ebc35c62286
+38 entidades 9b6e514bcec6
+38 candidato a0831c3cf789  aptidao=95.0
+38 replay    78fa335149ab  eventos=64
+38 grafo     83b1228d27df
+39 sala      f3bf01bc7c57
+39 espaco    16c21c31a9cb
+39 entidades 45dea0f48d2e
+39 candidato cc445db4fbe5  aptidao=63.0
+39 replay    04c279f12ed0  eventos=61
+39 grafo     c03e4a303918
+40 sala      25277111df0d
+40 espaco    3b22f4a010b9
+40 entidades 1c672f0498c2
+40 candidato 21094a1ed3af  aptidao=87.0
+40 replay    871029621741  eventos=57
+40 grafo     ef01da97b793

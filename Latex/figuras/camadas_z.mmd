@@ -1,0 +1,19 @@
+flowchart TD
+    Z80["<b>80 a 100 · INTERFACE NO MUNDO</b><br/>avisos de interação · números de dano · poeira · impactos · arcos de golpe"]
+    Z11["<b>11 · LUZES QUE FURAM A SOMBRA</b><br/>brilho das saídas, vaga-lumes da orla"]
+    Z10["<b>10 · SOMBRA DAS BORDAS</b><br/>a mata fechada que contorna a clareira"]
+    Z9["<b>9 · AR DA CLAREIRA</b><br/>pólen à deriva, folhas caindo"]
+    Z0["<b>0 · MUNDO — ordenado pelo Y-Sort</b><br/>jogador · inimigos · árvores · rochas · frascos · armas · lâmina do golpe<br/><i>nenhum destes declara z_index próprio: quem os ordena é a sua posição vertical</i>"]
+    ZM1["<b>−1 · PLANO DO CHÃO</b><br/>flores e folhas rasas · luz coada pela folhagem · sombras projetadas de árvores, inimigos e itens"]
+    ZM2["<b>−2 · TERRENO</b><br/>chão base e bordas do autotiling de 47 peças"]
+
+    Z80 --> Z11 --> Z10 --> Z9 --> Z0 --> ZM1 --> ZM2
+
+    style Z80 fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a6b
+    style Z11 fill:#fff9db,stroke:#f08c00,stroke-width:2px,color:#5c3c00
+    style Z10 fill:#343a40,stroke:#212529,stroke-width:2px,color:#f8f9fa
+    style Z9 fill:#e3fafc,stroke:#1098ad,stroke-width:2px,color:#0b4f58
+    style Z0 fill:#c3fae8,stroke:#0ca678,stroke-width:4px,color:#0b4a3a
+    style ZM1 fill:#ffe8cc,stroke:#e8590c,stroke-width:2px,color:#5c2c06
+    style ZM2 fill:#dbe4ff,stroke:#3b5bdb,stroke-width:2px,color:#1b2a4e
+    linkStyle default stroke:#adb5bd,stroke-width:2px

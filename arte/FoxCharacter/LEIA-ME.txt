@@ -1,0 +1,12 @@
+Raposa - baseado no "8-direction Top Down Character" de Gamekrazzy
+https://gamekrazzy.itch.io/8-direction-top-down-character
+
+Character/  -> spritesheets da raposa (frames de 32x32, mesma estrutura do original)
+Weapon/     -> espada original, sem alteracoes (alinhada com as animacoes Slash)
+fox_sprite_frames.tres -> SpriteFrames para Godot 4. Espera a pasta em res://FoxCharacter/
+   Animacoes: walk_<dir>, roll_<dir>, slash_<diagonal>
+   (dir: down, down_left, left, up_left, up, up_right, right, down_right)
+foxify.py   -> script usado na conversao (paleta, orelhas, rabo)
+preview.gif -> previa animada
+
+Obs.: nas texturas, use filtro "Nearest" para manter o pixel art nitido.

@@ -1,0 +1,14 @@
+ALCANCE EXPRESSIVO, LINHA DE BASE E COMPARAÇÃO
+
+Alcance expressivo (350 salas, gravadas em res://testes/alcance_expressivo.csv)
+  densidade de obstáculos: mínimo 3.65%, mediana 6.35%, média 6.69%, máximo 18.39%
+  proporção de terra: mínimo 3.50%, mediana 41.21%, média 41.83%, máximo 82.97%
+  sinuosidade do caminho entre saídas (253 salas com duas saídas ou mais): mínimo 1.00, mediana 1.00, média 1.03, máximo 1.25
+
+Linha de base da diferença célula a célula (100 salas, 4950 pares)
+  duas salas geradas:                      49.2% das células diferentes
+  sala contra outra embaralhada ao acaso:  67.1% das células diferentes
+
+Comparação (350 salas de 40x25 com saída no meio de cada lado, sementes 7000+)
+  Passeio do Bêbado    alguma saída fora do piso principal em 100.0% das salas; piso partido em mais de uma região em   0.0%; em média  0.0% do piso fora da maior região
+  Autômatos Celulares  alguma saída fora do piso principal em 100.0% das salas; piso partido em mais de uma região em  95.1%; em média 32.0% do piso fora da maior região

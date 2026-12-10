@@ -1,0 +1,38 @@
+flowchart TD
+    N0["<b>ENTRADA</b><br/>sala 0 · prof. 0"]
+    N1["sala 1<br/>prof. 1"]
+    N2["sala 2<br/>prof. 2<br/><i>bifurcação</i>"]
+    N3["sala 3<br/>prof. 3"]
+    N4["sala 4<br/>prof. 4"]
+    N5["sala 5<br/>prof. 5<br/><i>ponta</i>"]
+    N6["sala 6<br/>prof. 3"]
+    N7["sala 7<br/>prof. 4<br/><i>bifurcação</i>"]
+    N8["sala 8<br/>prof. 5<br/><i>ponta</i>"]
+    N9["sala 9<br/>prof. 5"]
+    N10["sala 10<br/>prof. 6"]
+    N11["<b>SALA FINAL</b><br/>sala 11 · prof. 7<br/>chefe + saída trancada"]
+    N0 --- N1
+    N1 --- N2
+    N2 --- N6
+    N2 --- N3
+    N3 --- N4
+    N4 --- N5
+    N6 --- N7
+    N7 --- N8
+    N7 --- N9
+    N9 --- N10
+    N10 --- N11
+    style N0 fill:#ffe0b2,stroke:#495057,stroke-width:4px,color:#212529
+    style N1 fill:#f5dfbd,stroke:#495057,stroke-width:1px,color:#212529
+    style N2 fill:#ecddc8,stroke:#495057,stroke-width:1px,color:#212529
+    style N3 fill:#e2dcd3,stroke:#495057,stroke-width:1px,color:#212529
+    style N4 fill:#d8dade,stroke:#495057,stroke-width:1px,color:#212529
+    style N5 fill:#ced9e9,stroke:#495057,stroke-width:1px,color:#212529
+    style N6 fill:#e2dcd3,stroke:#495057,stroke-width:1px,color:#212529
+    style N7 fill:#d8dade,stroke:#495057,stroke-width:1px,color:#212529
+    style N8 fill:#ced9e9,stroke:#495057,stroke-width:1px,color:#212529
+    style N9 fill:#ced9e9,stroke:#495057,stroke-width:1px,color:#212529
+    style N10 fill:#c5d7f4,stroke:#495057,stroke-width:1px,color:#212529
+    style N11 fill:#bbd6ff,stroke:#495057,stroke-width:4px,color:#212529
+    LEG["Cor = profundidade no grafo (distância até a entrada, em salas).<br/>É ela que dita a quantidade de inimigos, os pesos de sorteio<br/>dos itens e das armas, e a paleta cromática da sala."]
+    style LEG fill:#f8f9fa,stroke:#adb5bd,stroke-dasharray:4 3,color:#495057

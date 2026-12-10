@@ -1,0 +1,14 @@
+Pacotes CraftPix.net utilizados no projeto:
+1. Free Field Enemies Pixel Art for Tower Defense
+   URL: https://free-game-assets.itch.io/free-field-enemies-pixel-art-for-tower-defense
+   Arquivos: arte/inimigo_goblin.png, arte/inimigo_lobo.png, arte/inimigo_slime.png, arte/inimigo_vespa.png
+2. Free Top-Down Hunt Animals Pixel Sprite Pack
+   URL: https://free-game-assets.itch.io/free-top-down-hunt-animals-pixel-sprite-pack
+   Arquivos: arte/inimigo_javali.png (Boar)
+3. Free Slime Mobs Pixel Art Top-Down Sprite Pack
+   URL: https://free-game-assets.itch.io/free-slime-mobs-pixel-art-top-down-sprite-pack
+   Arquivos: arte/inimigo_chefe_magma.png (Slime3), arte/inimigo_chefe_abissal.png (Slime2)
+
+Licença oficial CraftPix Freebie License:
+https://craftpix.net/file-licenses/
+Gratuito para uso em projetos pessoais, educacionais/acadêmicos e comerciais ilimitados.

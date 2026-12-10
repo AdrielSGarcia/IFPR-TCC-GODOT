@@ -1,0 +1,864 @@
+sala 0 (prof 0): 102 nós, impressão c4e311717c02ee3b
+  TileMapLayer:LayerBase  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=1000 impressao=8877bc0a1c56
+  TileMapLayer:LayerTopo  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=26 impressao=630a31301c2a
+  TileMapLayer:LayerBorda  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=175 impressao=26b2401a27d1
+  Sprite2D:SombraBordas  z=10 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-64.00,-64.00) esc=(4.00,4.00) tex=192x132 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada0  z=-1 vis=true mod=(0.060,0.140,0.080,0.070) pos=(0.00,0.00) esc=(1.00,1.00) tex=160x160 reg=true/(640.00,400.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada1  z=-1 vis=true mod=(1.000,0.940,0.680,0.080) blend=1 pos=(0.00,0.00) esc=(1.60,1.60) tex=160x160 reg=true/(400.00,250.00) ofs=(0.00,0.00) cent=false filt=2
+  CPUParticles2D:PolenAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=34 vida=7.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:FolhasAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=11 vida=9.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:VagalumesAmbiente  z=11 vis=true mod=(1.000,1.000,1.000,1.000) blend=1 pos=(0.00,0.00) esc=(1.00,1.00) qtd=26 vida=5.500 forma=4 ret=(1.00,1.00) pontos=220 z=11
+  CanvasModulate:ClimaDaSala  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) cor=(1.000,0.980,0.920,1.000)
+  CharacterBody2D:CharacterBody2D jogador.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(184.00,232.00) esc=(1.00,1.00)
+    Sprite2D:Sombra  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,11.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.50) esc=(1.00,1.00) forma=(14.00,11.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Camera2D:Camera2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    AnimatedSprite2D:Arma  z=0 vis=false mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Decoracao_2_6  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(48.00,111.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_2_15  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_5_6  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(112.00,159.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_5_13  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(96.00,223.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_7_17  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(128.00,287.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_10_17  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(192.00,335.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_15_16  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(256.00,271.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_16_7  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(272.00,127.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_20_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(352.00,95.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_22_17  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(384.00,335.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_26_6  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(432.00,111.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_26_21  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(432.00,351.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_27_9  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(464.00,207.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_31_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(528.00,95.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_36_16  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(592.00,271.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Saida_S saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,392.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(0.00,-7.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(0.00,-7.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  StaticBody2D:WorldBorder  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,-10.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,410.00) esc=(1.00,1.00) forma=(320.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(488.00,410.00) esc=(1.00,1.00) forma=(304.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+sala 1 (prof 1): 137 nós, impressão c1da6fd58fa81b7a
+  TileMapLayer:LayerBase  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=1000 impressao=8f5bba509488
+  TileMapLayer:LayerTopo  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=43 impressao=3eefc64fed2a
+  TileMapLayer:LayerBorda  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=172 impressao=ef2fd7054557
+  Sprite2D:SombraBordas  z=10 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-64.00,-64.00) esc=(4.00,4.00) tex=192x132 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada0  z=-1 vis=true mod=(0.060,0.140,0.080,0.070) pos=(0.00,0.00) esc=(1.00,1.00) tex=160x160 reg=true/(640.00,400.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada1  z=-1 vis=true mod=(1.000,0.940,0.680,0.080) blend=1 pos=(0.00,0.00) esc=(1.60,1.60) tex=160x160 reg=true/(400.00,250.00) ofs=(0.00,0.00) cent=false filt=2
+  CPUParticles2D:PolenAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=34 vida=7.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:FolhasAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=11 vida=9.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:VagalumesAmbiente  z=11 vis=true mod=(1.000,1.000,1.000,1.000) blend=1 pos=(0.00,0.00) esc=(1.00,1.00) qtd=26 vida=5.500 forma=4 ret=(1.00,1.00) pontos=220 z=11
+  CanvasModulate:ClimaDaSala  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) cor=(0.944,0.948,0.936,1.000)
+  CharacterBody2D:CharacterBody2D jogador.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(56.00,120.00) esc=(1.00,1.00)
+    Sprite2D:Sombra  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,11.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.50) esc=(1.00,1.00) forma=(14.00,11.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Camera2D:Camera2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    AnimatedSprite2D:Arma  z=0 vis=false mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Decoracao_2_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(48.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_3_13  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,223.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_3_15  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(80.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_5_7  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(96.00,127.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_12_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(208.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_12_21  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(208.00,351.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_14_8  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(256.00,191.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_14_14  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(240.00,239.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_15_18  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(256.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_21_11  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(352.00,191.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_22_5  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(384.00,143.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_23_13  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(400.00,271.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_24_21  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(400.00,351.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_27_5  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(448.00,95.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_28_18  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(464.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_30_4  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(512.00,127.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_32_13  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(528.00,223.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_34_14  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(576.00,287.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Saida_N saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,8.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(0.00,7.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(0.00,7.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Saida_S saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,392.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(0.00,-7.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(0.00,-7.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  StaticBody2D:WorldBorder  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,-10.00) esc=(1.00,1.00) forma=(320.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(488.00,-10.00) esc=(1.00,1.00) forma=(304.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,410.00) esc=(1.00,1.00) forma=(320.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(488.00,410.00) esc=(1.00,1.00) forma=(304.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+  CharacterBody2D:Inimigo inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(280.00,40.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(0.86,0.86)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  Area2D:ItemCura item_cura.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(408.00,312.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.280) pos=(0.00,5.00) esc=(0.20,0.20) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:Sprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,-2.00) esc=(1.00,1.00) tex=16x16 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(16.00,0.00) (16.00,16.00)]
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:Aviso  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+  Area2D:@ arma.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(520.00,280.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.300) pos=(0.00,6.00) esc=(0.25,0.25) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,0.920,0.720,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(64.00,0.00) (32.00,32.00)]
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:@  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+sala 2 (prof 2): 128 nós, impressão 8c9138750cbb1b37
+  TileMapLayer:LayerBase  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=856 impressao=20b715476cd0
+  TileMapLayer:LayerTopo  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=51 impressao=ceaa96978a0f
+  TileMapLayer:LayerBorda  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=144 impressao=18764fca2f28
+  Sprite2D:SombraBordas  z=10 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-64.00,-64.00) esc=(4.00,4.00) tex=192x132 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada0  z=-1 vis=true mod=(0.060,0.140,0.080,0.070) pos=(0.00,0.00) esc=(1.00,1.00) tex=160x160 reg=true/(640.00,400.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada1  z=-1 vis=true mod=(1.000,0.940,0.680,0.080) blend=1 pos=(0.00,0.00) esc=(1.60,1.60) tex=160x160 reg=true/(400.00,250.00) ofs=(0.00,0.00) cent=false filt=2
+  CPUParticles2D:PolenAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=34 vida=7.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:FolhasAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=11 vida=9.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:VagalumesAmbiente  z=11 vis=true mod=(1.000,1.000,1.000,1.000) blend=1 pos=(0.00,0.00) esc=(1.00,1.00) qtd=26 vida=5.500 forma=4 ret=(1.00,1.00) pontos=220 z=11
+  CanvasModulate:ClimaDaSala  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) cor=(0.888,0.916,0.952,1.000)
+  CharacterBody2D:CharacterBody2D jogador.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(296.00,344.00) esc=(1.00,1.00)
+    Sprite2D:Sombra  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,11.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.50) esc=(1.00,1.00) forma=(14.00,11.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Camera2D:Camera2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    AnimatedSprite2D:Arma  z=0 vis=false mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Decoracao_2_3  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,111.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_3_11  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(80.00,239.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_6_20  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(112.00,335.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_8_8  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(144.00,143.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_11_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(208.00,95.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_11_16  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(208.00,319.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_13_9  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(224.00,159.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_15_13  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(256.00,223.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_15_17  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(256.00,287.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_17_9  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(288.00,159.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_20_6  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(352.00,159.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_22_15  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(384.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_30_13  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(496.00,223.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_32_16  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(544.00,319.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Saida_N saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,8.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(0.00,7.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(0.00,7.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Saida_S saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,392.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(0.00,-7.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(0.00,-7.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Saida_E saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(632.00,200.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(-7.00,0.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(-7.00,0.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  StaticBody2D:WorldBorder  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,-10.00) esc=(1.00,1.00) forma=(320.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(488.00,-10.00) esc=(1.00,1.00) forma=(304.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,410.00) esc=(1.00,1.00) forma=(320.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(488.00,410.00) esc=(1.00,1.00) forma=(304.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,96.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,304.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(512.00,72.00) esc=(1.00,1.00) forma=(256.00,144.00)
+  CharacterBody2D:Inimigo inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(168.00,72.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.38,1.38)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(552.00,360.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(0.93,0.93)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  Area2D:ItemCura item_cura.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,248.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.280) pos=(0.00,5.00) esc=(0.20,0.20) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:Sprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,-2.00) esc=(1.00,1.00) tex=16x16 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(16.00,0.00) (16.00,16.00)]
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:Aviso  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+  Area2D:@ arma.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(168.00,136.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.300) pos=(0.00,6.00) esc=(0.25,0.25) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(0.850,0.940,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(0.00,0.00) (32.00,32.00)]
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:@  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+sala 3 (prof 3): 134 nós, impressão ad68ebc746e66fef
+  TileMapLayer:LayerBase  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=1000 impressao=3717e5b9140d
+  TileMapLayer:LayerTopo  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=31 impressao=1033988d1acc
+  TileMapLayer:LayerBorda  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=152 impressao=0a98a82ba8e2
+  Sprite2D:SombraBordas  z=10 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-64.00,-64.00) esc=(4.00,4.00) tex=192x132 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada0  z=-1 vis=true mod=(0.060,0.140,0.080,0.070) pos=(0.00,0.00) esc=(1.00,1.00) tex=160x160 reg=true/(640.00,400.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada1  z=-1 vis=true mod=(1.000,0.940,0.680,0.080) blend=1 pos=(0.00,0.00) esc=(1.60,1.60) tex=160x160 reg=true/(400.00,250.00) ofs=(0.00,0.00) cent=false filt=2
+  CPUParticles2D:PolenAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=34 vida=7.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:FolhasAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=11 vida=9.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:VagalumesAmbiente  z=11 vis=true mod=(1.000,1.000,1.000,1.000) blend=1 pos=(0.00,0.00) esc=(1.00,1.00) qtd=26 vida=5.500 forma=4 ret=(1.00,1.00) pontos=220 z=11
+  CanvasModulate:ClimaDaSala  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) cor=(0.832,0.884,0.968,1.000)
+  CharacterBody2D:CharacterBody2D jogador.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(264.00,248.00) esc=(1.00,1.00)
+    Sprite2D:Sombra  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,11.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.50) esc=(1.00,1.00) forma=(14.00,11.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Camera2D:Camera2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    AnimatedSprite2D:Arma  z=0 vis=false mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Decoracao_2_16  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,319.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_3_10  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,175.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_7_7  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(144.00,175.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_9_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_10_15  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(192.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_14_3  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(256.00,111.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_18_16  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(304.00,271.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_23_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(384.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_23_4  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(400.00,127.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_23_11  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(384.00,191.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_24_17  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(400.00,287.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_26_12  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(448.00,255.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_27_4  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(448.00,79.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_29_21  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(480.00,351.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_30_11  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(496.00,191.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_31_5  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(528.00,143.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_33_17  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(560.00,335.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Saida_N saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,8.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(0.00,7.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(0.00,7.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  StaticBody2D:WorldBorder  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,-10.00) esc=(1.00,1.00) forma=(320.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(488.00,-10.00) esc=(1.00,1.00) forma=(304.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,410.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+  CharacterBody2D:Inimigo inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(136.00,88.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.16,1.16)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(536.00,72.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.20,1.20)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(120.00,296.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(0.92,0.92)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  Area2D:ItemCura item_cura.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(392.00,312.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.280) pos=(0.00,5.00) esc=(0.20,0.20) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:Sprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,-2.00) esc=(1.00,1.00) tex=16x16 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(16.00,0.00) (16.00,16.00)]
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:Aviso  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+  Area2D:@ arma.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(248.00,168.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.300) pos=(0.00,6.00) esc=(0.25,0.25) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(32.00,0.00) (32.00,32.00)]
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:@  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+sala 4 (prof 3): 111 nós, impressão 150e7e668d1b4f18
+  TileMapLayer:LayerBase  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=856 impressao=c4da05f7fbe4
+  TileMapLayer:LayerTopo  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=48 impressao=22f77b34739b
+  TileMapLayer:LayerBorda  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=167 impressao=2d7ddadef597
+  Sprite2D:SombraBordas  z=10 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-64.00,-64.00) esc=(4.00,4.00) tex=192x132 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada0  z=-1 vis=true mod=(0.060,0.140,0.080,0.070) pos=(0.00,0.00) esc=(1.00,1.00) tex=160x160 reg=true/(640.00,400.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada1  z=-1 vis=true mod=(1.000,0.940,0.680,0.080) blend=1 pos=(0.00,0.00) esc=(1.60,1.60) tex=160x160 reg=true/(400.00,250.00) ofs=(0.00,0.00) cent=false filt=2
+  CPUParticles2D:PolenAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=34 vida=7.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:FolhasAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=30 vida=9.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:VagalumesAmbiente  z=11 vis=true mod=(1.000,1.000,1.000,1.000) blend=1 pos=(0.00,0.00) esc=(1.00,1.00) qtd=26 vida=5.500 forma=4 ret=(1.00,1.00) pontos=220 z=11
+  CanvasModulate:ClimaDaSala  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) cor=(0.832,0.884,0.968,1.000)
+  CharacterBody2D:CharacterBody2D jogador.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,88.00) esc=(1.00,1.00)
+    Sprite2D:Sombra  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,11.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.50) esc=(1.00,1.00) forma=(14.00,11.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Camera2D:Camera2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    AnimatedSprite2D:Arma  z=0 vis=false mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Decoracao_2_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,95.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_5_15  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(112.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_8_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(144.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_9_14  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,239.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_10_8  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(192.00,191.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_12_6  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(208.00,111.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_16_7  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(272.00,127.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_17_12  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(304.00,255.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_18_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(304.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_23_4  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(400.00,127.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_30_9  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(512.00,207.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Saida_E saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(632.00,200.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(-7.00,0.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(-7.00,0.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Saida_W saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(8.00,200.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(7.00,0.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(7.00,0.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  StaticBody2D:WorldBorder  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,-10.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,410.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,96.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,304.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,96.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,304.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(512.00,328.00) esc=(1.00,1.00) forma=(256.00,144.00)
+  CharacterBody2D:Inimigo inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(376.00,264.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.21,1.21)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(136.00,184.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.17,1.17)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(216.00,360.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.06,1.06)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  Area2D:ItemCura item_cura.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(40.00,152.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.280) pos=(0.00,5.00) esc=(0.20,0.20) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:Sprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,-2.00) esc=(1.00,1.00) tex=16x16 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(16.00,0.00) (16.00,16.00)]
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:Aviso  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+  Area2D:@ arma.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(168.00,104.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.300) pos=(0.00,6.00) esc=(0.25,0.25) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(0.850,0.940,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(0.00,0.00) (32.00,32.00)]
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:@  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+sala 5 (prof 4): 139 nós, impressão 247336b3fe881dd6
+  TileMapLayer:LayerBase  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=1000 impressao=b8bb48064f93
+  TileMapLayer:LayerTopo  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=75 impressao=44ceb230dc12
+  TileMapLayer:LayerBorda  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=145 impressao=7f1f32b12726
+  Sprite2D:SombraBordas  z=10 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-64.00,-64.00) esc=(4.00,4.00) tex=192x132 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada0  z=-1 vis=true mod=(0.060,0.140,0.080,0.070) pos=(0.00,0.00) esc=(1.00,1.00) tex=160x160 reg=true/(640.00,400.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada1  z=-1 vis=true mod=(1.000,0.940,0.680,0.080) blend=1 pos=(0.00,0.00) esc=(1.60,1.60) tex=160x160 reg=true/(400.00,250.00) ofs=(0.00,0.00) cent=false filt=2
+  CPUParticles2D:PolenAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=34 vida=7.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:FolhasAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=30 vida=9.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:VagalumesAmbiente  z=11 vis=true mod=(1.000,1.000,1.000,1.000) blend=1 pos=(0.00,0.00) esc=(1.00,1.00) qtd=26 vida=5.500 forma=4 ret=(1.00,1.00) pontos=220 z=11
+  CanvasModulate:ClimaDaSala  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) cor=(0.776,0.852,0.984,1.000)
+  CharacterBody2D:CharacterBody2D jogador.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,328.00) esc=(1.00,1.00)
+    Sprite2D:Sombra  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,11.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.50) esc=(1.00,1.00) forma=(14.00,11.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Camera2D:Camera2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    AnimatedSprite2D:Arma  z=0 vis=false mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Decoracao_2_14  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,287.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_3_8  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(64.00,143.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_5_3  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(112.00,111.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_6_18  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(112.00,303.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_9_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(160.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_9_10  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(176.00,223.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_13_10  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(224.00,175.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_16_17  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(288.00,335.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_19_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(336.00,95.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_20_8  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(336.00,143.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_23_4  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(384.00,79.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_25_11  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(432.00,239.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_27_3  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(464.00,111.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_29_12  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(480.00,207.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_32_2  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(528.00,47.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_33_14  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(560.00,287.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(224.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Saida_E saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(632.00,200.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(-7.00,0.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(-7.00,0.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Saida_W saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(8.00,200.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(7.00,0.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(7.00,0.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  StaticBody2D:WorldBorder  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,-10.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,410.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,96.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,304.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,96.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,304.00) esc=(1.00,1.00) forma=(20.00,192.00)
+  CharacterBody2D:Inimigo inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(568.00,40.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.30,1.30)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(40.00,344.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.17,1.17)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(136.00,200.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(0.94,0.94)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(520.00,88.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.21,1.21)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  Area2D:ItemCura item_cura.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(296.00,40.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.280) pos=(0.00,5.00) esc=(0.20,0.20) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:Sprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,-2.00) esc=(1.00,1.00) tex=16x16 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(16.00,0.00) (16.00,16.00)]
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:Aviso  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+  Area2D:@ arma.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(600.00,104.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.300) pos=(0.00,6.00) esc=(0.25,0.25) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(0.900,1.000,0.920,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(128.00,0.00) (32.00,32.00)]
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:@  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+sala 6 (prof 5, FINAL): 106 nós, impressão 7d8e95a9f285fb1b
+  TileMapLayer:LayerBase  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=424 impressao=354946e7aaf9
+  TileMapLayer:LayerTopo  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=22 impressao=33ff9280593e
+  TileMapLayer:LayerBorda  z=-2 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tiles=115 impressao=9fa33219117e
+  Sprite2D:SombraBordas  z=10 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-64.00,-64.00) esc=(4.00,4.00) tex=192x132 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada0  z=-1 vis=true mod=(0.060,0.140,0.080,0.070) pos=(0.00,0.00) esc=(1.00,1.00) tex=160x160 reg=true/(640.00,400.00) ofs=(0.00,0.00) cent=false filt=2
+  Sprite2D:LuzCoada1  z=-1 vis=true mod=(1.000,0.940,0.680,0.080) blend=1 pos=(0.00,0.00) esc=(1.60,1.60) tex=160x160 reg=true/(400.00,250.00) ofs=(0.00,0.00) cent=false filt=2
+  CPUParticles2D:PolenAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=34 vida=7.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:FolhasAmbiente  z=9 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,200.00) esc=(1.00,1.00) qtd=30 vida=9.000 forma=3 ret=(320.00,200.00) pontos=0 z=9
+  CPUParticles2D:VagalumesAmbiente  z=11 vis=true mod=(1.000,1.000,1.000,1.000) blend=1 pos=(0.00,0.00) esc=(1.00,1.00) qtd=26 vida=5.500 forma=4 ret=(1.00,1.00) pontos=220 z=11
+  CanvasModulate:ClimaDaSala  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) cor=(1.000,0.780,0.720,1.000)
+  CharacterBody2D:CharacterBody2D jogador.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(312.00,104.00) esc=(1.00,1.00)
+    Sprite2D:Sombra  z=-1 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,11.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.50) esc=(1.00,1.00) forma=(14.00,11.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Camera2D:Camera2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    AnimatedSprite2D:Arma  z=0 vis=false mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:Decoracao_10_14  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(176.00,239.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(480.00,0.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_17_14  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(304.00,287.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(288.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_21_10  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(352.00,175.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_21_20  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(352.00,335.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.39,0.39) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(416.00,64.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,8.00) esc=(1.00,1.00) forma=(12.00,6.00)
+  Node2D:Decoracao_22_5  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(368.00,95.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_24_10  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(416.00,223.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Decoracao_29_9  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(480.00,159.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(-16.00,-15.00) cent=false filt=0 atlas=[(448.00,32.00) (32.00,32.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,7.50) esc=(1.00,1.00) forma=(14.00,7.00)
+  Node2D:Decoracao_34_9  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(576.00,207.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.320) pos=(0.00,9.00) esc=(0.46,0.46) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=64x96 reg=false/(0.00,0.00) ofs=(-32.00,-63.00) cent=false filt=0 atlas=[(352.00,0.00) (64.00,96.00)]
+    StaticBody2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,6.00) esc=(1.00,1.00) forma=(14.00,10.00)
+  Node2D:Saida_W saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(8.00,200.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.340) blend=1 pos=(7.00,0.00) esc=(3.20,3.20) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(1.000,0.860,0.550,0.750) blend=1 pos=(7.00,0.00) esc=(1.00,1.00) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  Node2D:SaidaFinal saida.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(328.00,200.00) esc=(1.00,1.00)
+    Sprite2D:@  z=11 vis=true mod=(0.420,0.620,1.000,0.340) blend=1 pos=(0.00,0.00) esc=(7.68,7.68) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Sprite2D:@  z=11 vis=true mod=(0.420,0.620,1.000,0.750) blend=1 pos=(0.00,0.00) esc=(2.40,2.40) tex=64x64 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0
+    Area2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+      CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+  StaticBody2D:WorldBorder  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,-10.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(320.00,410.00) esc=(1.00,1.00) forma=(640.00,20.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,96.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(-10.00,304.00) esc=(1.00,1.00) forma=(20.00,192.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(650.00,200.00) esc=(1.00,1.00) forma=(20.00,400.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(128.00,72.00) esc=(1.00,1.00) forma=(256.00,144.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(512.00,72.00) esc=(1.00,1.00) forma=(256.00,144.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(128.00,328.00) esc=(1.00,1.00) forma=(256.00,144.00)
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(512.00,328.00) esc=(1.00,1.00) forma=(256.00,144.00)
+  CharacterBody2D:Inimigo inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(472.00,184.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.12,1.12)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(264.00,216.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.45,1.45)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(376.00,328.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.29,1.29)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.400) pos=(0.00,12.00) esc=(0.50,0.50) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(376.00,248.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.02,1.02)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  CharacterBody2D:@ inimigo.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(536.00,168.00) esc=(1.00,1.00)
+    AnimatedSprite2D:AnimatedSprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.43,1.43)
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,5.00) esc=(1.00,1.00) forma=(14.00,10.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.340) pos=(0.00,10.00) esc=(0.31,0.31) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+  Area2D:ItemCura item_cura.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(536.00,232.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.280) pos=(0.00,5.00) esc=(0.20,0.20) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:Sprite2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,-2.00) esc=(1.00,1.00) tex=16x16 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(16.00,0.00) (16.00,16.00)]
+    CollisionShape2D:CollisionShape2D  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:Aviso  z=90 vis=false mod=(1.000,1.000,1.000,1.000)
+  Area2D:@ arma.gd z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(312.00,360.00) esc=(1.00,1.00)
+    Sprite2D:SombraChao  z=-1 vis=true mod=(0.040,0.090,0.070,0.300) pos=(0.00,6.00) esc=(0.25,0.25) tex=64x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=2
+    Sprite2D:@  z=0 vis=true mod=(0.850,0.940,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00) tex=32x32 reg=false/(0.00,0.00) ofs=(0.00,0.00) cent=true filt=0 atlas=[(0.00,0.00) (32.00,32.00)]
+    CollisionShape2D:@  z=0 vis=true mod=(1.000,1.000,1.000,1.000) pos=(0.00,0.00) esc=(1.00,1.00)
+    Label:@  z=90 vis=false mod=(1.000,1.000,1.000,1.000)

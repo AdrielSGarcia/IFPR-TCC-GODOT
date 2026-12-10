@@ -1,0 +1,15 @@
+TEMPO DE GERAÇÃO CONFORME O TAMANHO DA SALA
+
+30 salas por tamanho, 15 candidatos cada (clareira, retângulo, quatro saídas)
+
+  tamanho   células   área/base   tempo médio   desvio   tempo/área-base   µs por célula
+   20x13       260       0.26x       18.3 ms     1.2            0.26x       4.69
+   40x25      1000       1.00x       70.0 ms     7.3            1.00x       4.67
+   60x38      2280       2.28x      161.7 ms    10.4            2.31x       4.73
+   80x50      4000       4.00x      338.0 ms    53.8            4.83x       5.63
+  120x75      9000       9.00x      713.1 ms    94.8           10.18x       5.28
+  160x100    16000      16.00x     1374.9 ms   111.9           19.64x       5.73
+
+tempo/área-base: quantas vezes mais lento que a sala 40x25. Se o tempo
+cresce com a área, essa coluna acompanha a coluna área/base, e o custo por
+célula (última coluna) fica parecido em todos os tamanhos.

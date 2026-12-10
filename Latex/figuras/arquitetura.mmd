@@ -1,0 +1,20 @@
+%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 55, "padding": 12}}}%%
+flowchart TB
+    INT["<b>interface/</b>: fluxo da partida<br/>Main, Hud, Minimapa e menus"]
+    MUNDO["<b>mundo/</b>: da matriz para a cena<br/>GeradorMapa, Autotile, Decoracoes,<br/>EntidadesDaSala, ModoObservador,<br/>DepuradorAStar, Ambiente, Efeitos"]
+    PCG["<b>pcg/</b>: núcleo lógico, não acessa a tela<br/>PCGCore, Terreno, Corredores, Aptidao,<br/>Navegabilidade, MatrizSala, GrafoSalas,<br/>Planejamento, Perfis, Biomas, Formas"]
+    ENT["<b>entidades/</b><br/>Jogador, Inimigo,<br/>ItemCura, ArmaNoChao,<br/>Saida"]
+
+    INT -- "pede a sala" --> MUNDO
+    INT -- "cria a masmorra" --> PCG
+    MUNDO -- "gera e planeja" --> PCG
+    MUNDO -- "cria" --> ENT
+
+    classDef nucleo fill:#dbe4ff,stroke:#3b5bdb,stroke-width:2px,color:#1b2a4e
+    classDef mundo fill:#ffe8cc,stroke:#e8590c,stroke-width:2px,color:#5c2c06
+    classDef inter fill:#f3f0ff,stroke:#7048e8,stroke-width:2px,color:#3b2a6b
+    classDef ent fill:#c3fae8,stroke:#0ca678,stroke-width:2px,color:#0b4a3a
+    class PCG nucleo
+    class MUNDO mundo
+    class INT inter
+    class ENT ent

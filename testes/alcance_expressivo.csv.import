@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dq6j0y2u17osl"
+
+[deps]
+
+files=["res://testes/alcance_expressivo.forma.translation", "res://testes/alcance_expressivo.densidade.translation", "res://testes/alcance_expressivo.terra.translation", "res://testes/alcance_expressivo.sinuosidade.translation"]
+
+source_file="res://testes/alcance_expressivo.csv"
+dest_files=["res://testes/alcance_expressivo.forma.translation", "res://testes/alcance_expressivo.densidade.translation", "res://testes/alcance_expressivo.terra.translation", "res://testes/alcance_expressivo.sinuosidade.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

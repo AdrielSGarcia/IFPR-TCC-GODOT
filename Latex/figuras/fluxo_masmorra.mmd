@@ -1,0 +1,10 @@
+flowchart LR
+    M1["<b>1. CRESCER O GRAFO</b><br/>Ramificação a partir da sala<br/>inicial: ramos de 3 a 7 salas,<br/>62% de chance de seguir reto,<br/>bifurcações em salas de passagem"]
+    M4["<b>2. MEDIR PROFUNDIDADE</b><br/>Busca em largura a partir da<br/>entrada atribui a cada sala sua<br/>distância em número de salas"]
+    M5["<b>3. ELEGER SALA FINAL</b><br/>A sala de maior profundidade<br/>recebe o chefe e a saída<br/>que só abre quando limpa"]
+    M6(["Gerar<br/>sala a sala"])
+    M1 --> M4 --> M5 --> M6
+    classDef ini fill:#dbe4ff,stroke:#3b5bdb,stroke-width:2px,color:#1b2a4e
+    classDef fim fill:#c3fae8,stroke:#0ca678,stroke-width:3px,color:#0b4a3a
+    class M1,M4,M5 ini
+    class M6 fim

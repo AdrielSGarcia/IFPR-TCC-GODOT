@@ -1,0 +1,23 @@
+Fonte de todo o texto do jogo — BoldPixels
+==========================================
+
+Arquivo : arte/BoldPixels.ttf  (usado sem nenhuma modificação)
+Origem  : "BoldPixels: A Free Pixel Art Font", de Yūki (@yukipixels)
+          https://yukipixels.itch.io/boldpixels
+Pacote  : Sprites/Pixel Font/webfontkit-BoldPixels/license.txt
+
+LICENÇA: Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)
+         https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR
+
+O QUE ELA EXIGE DESTE PROJETO
+  - ATRIBUIÇÃO, obrigatória: "BoldPixels by YukiPixels", com o link da
+    licença e a indicação de que não houve alteração. Feita na seção de
+    créditos do README.
+
+O QUE ELA NÃO EXIGE
+  - O CompartilhaIgual vale para quem remixa, transforma ou constrói sobre a
+    FONTE em si. Este projeto só a usa para desenhar texto, sem alterá-la,
+    então o jogo não precisa ser distribuído sob CC BY-SA.
+  - Se um dia a fonte for editada (glifos, espaçamento, novos caracteres), a
+    versão editada da FONTE passa a ter de ser distribuída sob CC BY-SA 4.0.
+    O resto do jogo, ainda assim, não.

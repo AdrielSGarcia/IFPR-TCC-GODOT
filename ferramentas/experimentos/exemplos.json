@@ -1,0 +1,9 @@
+[
+  {"rotulo": "padrao"},
+  {"rotulo": "menos_grama", "trocas": [["pcg/terreno.gd", "LIMIAR_GRAMA", 0.3]]},
+  {"rotulo": "ruido_branco", "trocas": [["pcg/terreno.gd", "LINHA", ["if ruido.get_noise_2d(x, y) > limiar:", "if randf_range(-1.0, 1.0) > limiar:"]]]},
+  {"rotulo": "um_candidato", "trocas": [["pcg/pcg_core.gd", "CANDIDATOS_PADRAO", 1]]},
+  {"rotulo": "seco_sem_pedras", "bioma": "seco", "trocas": [["pcg/biomas.gd", "CHANCE_ENTULHO", 0.02]]},
+  {"rotulo": "masmorra_padrao", "grafo": true},
+  {"rotulo": "tronco_longo", "grafo": true, "trocas": [["pcg/grafos_salas.gd", "FRACAO_TRONCO", 0.9]]}
+]

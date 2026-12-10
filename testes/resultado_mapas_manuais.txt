@@ -1,0 +1,18 @@
+MAPAS FEITOS À MÃO, AVALIADOS PELA FUNÇÃO DE APTIDÃO DO JOGO
+
+  n  mapa                            nota    viável  árvores  entulho  sinuosidade  violações
+  1  Clareira com praça central       121.0   sim         7        8      1.00     -
+  2  Lago atravessado                 102.0   sim         6        6      1.17     -
+  3  Trilha em zigue-zague             98.0   sim         6        4      2.42     -
+  4  Lago central com anel            117.0   sim         7        6      1.10     -
+  5  Bosques nos cantos               144.0   sim         8       12      1.00     -
+  6  Muretas de pedra                  99.0   sim         5       12      1.00     -
+  7  Curva entre duas saídas          117.0   sim         7        6      1.00     -
+  8  Mapa 1 com tudo enfileirado      121.0   sim         7        8      1.00     -
+  9  Mapa 1 sem árvores              -984.0   não         0        8      1.00     poucas_arvores
+ 10  Lago fechando a saída sul      -4887.0   não         7        4      1.07     saida_inalcancavel
+
+Para comparar: as salas geradas pelo jogo (400 salas da clareira, retângulo,
+quatro saídas, 15 candidatos) têm nota média 119,8, e a nota máxima possível
+nessa configuração é 144 (8 árvores x 15 + 12 pedras ou arbustos x 2). A
+sinuosidade das salas geradas teve mediana 1,00 e máximo 1,25.

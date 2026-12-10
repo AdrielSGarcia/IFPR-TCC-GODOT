@@ -1,0 +1,17 @@
+Pacote: Ninja Adventure Asset Pack
+Autores: Pixel-Boy e AAA
+URL: https://pixel-boy.itch.io/ninja-adventure-asset-pack
+Repositório oficial: https://github.com/pixel-boy/ninja-adventure-asset-pack
+Licença: Creative Commons Zero v1.0 Universal (CC0 1.0 — Domínio Público)
+Termos: https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR
+
+Arquivos derivados deste pacote no projeto:
+- arte/inimigo_chefe.png (Chefe Tengu Alado, derivado de Actor/Boss/Tengu)
+- arte/inimigo_chefe_campeao.png (Chefe Guardião Tanuki, derivado de Actor/Boss/GiantRacoon)
+- arte/itens_coletaveis.png e pocoes.png (itens consumíveis, derivados de Items/Potion e Items/Object)
+- arte/agua_ondulacao.png (anéis de ondulação na água, derivado de Background/TileSets/WaterRipples)
+- arte/fx_*.png (efeitos de impacto e corte, derivados de FX/Slash e FX/Rock)
+- Detalhes foliares complementares em Top-down_Tileset_32x32.png (derivados de Background/TileSets/TilesetNature)
+
+Declaração oficial dos autores na página do pacote:
+"License: Creative Commons Zero (CC0) - You can use these assets in personal and commercial projects. Credit is not required but appreciated (Pixel-Boy and AAA)."

@@ -1,0 +1,26 @@
+NÚMEROS DO ARTIGO
+
+Masmorra (25 masmorras de 14 salas)
+  tempo para montar o grafo: 0.22 ms em média
+  salas fora da busca em largura: 0
+  masmorras sem exatamente uma sala final: 0
+
+Navegabilidade (350 salas, biomas e formatos da própria masmorra)
+  salas com saída inalcançável: 0
+  menor área acessível: 100.0%
+
+Tempo de geração de uma sala (15 candidatos, sem o desenho)
+  média 58.1 ms, mediana 58.6 ms, pior caso 86.6 ms
+Por candidato (1500 candidatos de salas retangulares da clareira)
+  construir (Terreno.gerar): 2.10 ms
+  dar a nota (Aptidao.avaliar, com a busca em largura): 1.98 ms
+
+Entidades
+  planejadas: 1937, sob a copa: 0
+
+Armas (6 perfis, 30 pares ordenados)
+  pares em que uma domina a outra: 0 
+
+Variedade (100 salas retangulares da clareira, 4950 pares)
+  células diferentes por par: média 49.2%, menor 29.9%
+  pares idênticos: 0

@@ -1,0 +1,581 @@
+\documentclass[12pt]{article}
+
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage{placeins}
+\usepackage[brazil]{babel}
+% \usepackage[latin1]{inputenc}     
+\usepackage{pdfpages}
+\usepackage[hidelinks]{hyperref}
+
+% Citação com os autores já escritos no texto: "Santos e Ferreira [2021]",
+% como no modelo da SBC, sem repetir os nomes entre colchetes.
+\newcommand{\citeano}[2]{\nocite{#1}[\hyperlink{cite.#1}{#2}]}
+
+\sloppy
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title{Um Protótipo de Jogo 2D como Guia Prático para o Desenvolvimento com Geração Procedural de Conteúdo}
+
+\author{Adriel S. Garcia\inst{1}, Edmar A. Bellorini\inst{1}}
+
+\address{Instituto Federal do Paraná (IFPR) -- Campus Cascavel\\
+  CEP 85801-050 -- Av. das Pombas, 2020 - Floresta, Cascavel -- PR -- Brasil
+  \email{adrielsgarcia02@gmail.com, edmar.bellorini@ifpr.edu.br}}
+
+\begin{document} 
+
+\maketitle
+
+\begin{abstract}
+    This work presents a 2D Dungeon Crawler prototype, built in the Godot Engine, that serves as a practical guide to Procedural Content Generation. Each room is generated with Simplex Noise and chosen among 15 candidates by a Generate-and-Test search guided by a fitness function, and the dungeon is organized as a graph of rooms. The guide has two parts: the Observer Mode, which shows the generation step by step under user control, and a code manual that tells what to change and what each change does. The evaluation, by automated metrics and heuristic inspection, found that every evaluated room ended with a valid, navigable map, and that room quality comes mostly from the terrain construction rules. The effect on learning was not measured and is left for future work.
+
+    {\raggedright\textbf{Keywords:} Procedural Content Generation; Simplex Noise; \mbox{Generate-and-Test}; Algorithm Visualization; Game Development.\par}
+\end{abstract}
+
+\begin{resumo}
+    Este trabalho apresenta um protótipo de jogo 2D do gênero \textit{Dungeon Crawler}, desenvolvido na Godot Engine, que serve como guia prático de Geração Procedural de Conteúdo. Cada sala é gerada a partir do Simplex Noise e escolhida entre 15 candidatos por uma busca do tipo Gerar-e-Testar, guiada por uma função de aptidão, enquanto a masmorra é organizada como um grafo de salas. O guia é composto pelo Modo Observador, que mostra a geração passo a passo, e por um manual do código, que indica o que alterar e o efeito de cada mudança. A avaliação, feita por métricas automatizadas e inspeção heurística, mostrou que todas as salas avaliadas tiveram um mapa válido e navegável e que a qualidade vem principalmente das regras de construção do terreno. O efeito no aprendizado não foi medido.
+
+    {\raggedright\textbf{Palavras-chave:} Geração Procedural de Conteúdo; Simplex Noise; \mbox{Gerar-e-Testar}; Visualização de Algoritmos; Desenvolvimento de Jogos.\par}
+\end{resumo}
+
+\section{Introdução} \label{sec:firstpage}
+
+    A indústria de desenvolvimento de jogos digitais tem recorrido cada vez mais à Geração Procedural de Conteúdo (PCG, do inglês \textit{Procedural Content Generation}) como uma solução para otimizar tempo de produção e aumentar a rejogabilidade, viabilizando a criação de jogos cada vez maiores \cite{book}.
+    
+    Por meio de algoritmos e modelos matemáticos, a técnica permite que o computador assuma o papel de coautor, gerando dinamicamente quaisquer características que é possível modelar a partir de um algoritmo, como mapas, texturas, sons e até mesmo personagens não jogáveis (NPCs, do inglês \textit{Non-Playable Characters}) e respectivamente sua inteligência, personalidade dentre outros fatores como apresentado em alguns jogos \cite{book}. 
+    
+    Um exemplo relacionado a NPCs é o jogo Dwarf Fortress \cite{dwarffortress}, em que os seres conhecidos como anões dentro do jogo apresentam características únicas que são geradas inteiramente a partir de algoritmos procedurais, como seu físico, personalidade, mentalidade, valores, aspirações dentre outros pontos que afetam diretamente como cada um irá se comportar.
+
+    É válido citar que o PCG não se restringe apenas ao desenvolvimento de jogos digitais, englobando qualquer tipo de conteúdo modelável por algoritmos. Um exemplo dessa versatilidade é o título No Man's Sky \cite{hellogames2016nms}, onde praticamente todo o universo, incluindo a sonoplastia e a trilha sonora, é gerado de forma procedural. Outros exemplos são Minecraft \cite{persson2011minecraft}, cujo mundo é gerado a partir de uma semente, Sid Meier's Civilization VI \cite{firaxis2016civ}, em que o terreno sorteado a cada partida muda o planejamento do jogador, e Lethal Company \cite{zeekerss2023lethal}, cujas instalações mudam a cada partida e impedem que os jogadores decorem as rotas de fuga. Por sua natureza adaptável, o PCG é capaz de atuar em diversas vertentes, como na produção musical de estúdios, modelos para impressão 3D e estruturação de roteiros literários. Porém, é importante destacar que a má implementação da lógica procedural pode resultar em produtos que não satisfaçam os requisitos finais de qualidade estipulados para a aplicação.
+
+    Gerar conteúdo, no entanto, não é apenas sortear valores. Quando o sorteio não é limitado por regras, isto é, quando cada célula do mapa é decidida ao acaso e sem relação com as vizinhas, o resultado tende a criar ilhas isoladas ou labirintos sem fluxo lógico, falhando em respeitar as restrições topológicas necessárias para a jogabilidade \cite[p. 15]{book}. Por isso, a dificuldade de quem aprende PCG está em passar da teoria matemática para regras que produzam fases jogáveis.
+
+    Além disso, o estudo e a compreensão da mecânica interna desses algoritmos costumam ocorrer em ambientes puramente teóricos e abstratos. Santos e Ferreira \citeano{santos2021formigas}{2021}, com base em trabalhos de diferentes autores sobre o ensino de algoritmos, apontam que o nível de abstração exigido pela teoria pura é uma barreira, e que o uso de ferramentas visuais e práticas (como jogos ou simulações) permite que o estudante internalize o funcionamento concreto daquilo que antes era apenas abstrato. Contudo, a mera observação de representações gráficas não garante a assimilação da lógica. Conforme demonstrado pela meta-análise de Hundhausen et al. \citeano{hundhausen2002metastudy}{2002}, a eficácia educacional no ensino de algoritmos depende fundamentalmente do engajamento ativo do aprendiz. O entendimento sólido das estruturas procedurais ocorre quando o indivíduo deixa a posição de espectador passivo e passa a programar, parametrizar e prever os comportamentos dentro do ambiente digital.
+
+    Nesse sentido, analisar matrizes de dados em um console de texto limita a percepção espacial de como a geração impacta diretamente o \textit{level design} (projeto de níveis, isto é, a estruturação e a arquitetura dos desafios do cenário), além de prejudicar o entendimento da navegabilidade e do balanceamento de uma aplicação. Essa desconexão visual dificulta o aprendizado do usuário e a depuração das regras topológicas, reforçando a necessidade acadêmica de ferramentas que permitam a visualização interativa do código procedural em tempo real.
+    
+    Para solucionar essa lacuna, este trabalho propõe a criação de um protótipo funcional de jogo 2D que atua não apenas como entretenimento, mas também como um guia prático para quem deseja aprender a desenvolver com geração procedural, sendo esse guia composto por duas partes que se complementam. A primeira é uma ferramenta de execução didática, designada Modo Observador, por meio da qual o sistema processa e renderiza os algoritmos de geração de forma cadenciada na tela, permitindo ao usuário controlar a velocidade, pausar e percorrer a geração passo a passo. A segunda é um manual do código, que explica cada parte do gerador e indica o que pode ser alterado, mostrando, por meio de medições, o efeito que cada mudança causa no jogo.
+
+    Este trabalho tem como objetivo geral desenvolver e analisar um protótipo de jogo 2D do gênero \textit{Dungeon Crawler} na Godot Engine que funcione também como guia prático de algoritmos de PCG, por meio de um manual do código que indique o que alterar na geração e o efeito de cada mudança. Para isso, definem-se os seguintes objetivos específicos:
+    \begin{itemize}
+        \item verificar se o Simplex Noise, combinado com regras de construção e com uma busca do tipo Gerar-e-Testar, produz salas válidas e navegáveis dentro do tempo de uma troca de sala;
+        \item garantir que a masmorra, organizada como um grafo de salas, ligue a entrada a todas as salas e defina a progressão da dificuldade pela distância até a entrada;
+        \item tornar o processo de geração visível e controlável pelo usuário, passo a passo;
+        \item documentar o efeito de cada parâmetro do gerador, medido no próprio protótipo, de modo que o estudante saiba o que alterar e o que esperar;
+        \item avaliar a validade, o desempenho, a navegabilidade e a variedade das salas geradas.
+    \end{itemize}
+
+\section{Fundamentação Teórica}
+
+    \subsection{Geração Procedural de Conteúdo (PCG)} \label{sec:pcg}
+
+        Antes de detalhar a técnica procedural, é fundamental compreender o papel do \textit{level design}. Tradicionalmente, essa é a disciplina responsável por planejar e construir manualmente os espaços virtuais de um jogo, orquestrando o fluxo de navegação, a curva de dificuldade e a distribuição de recursos para garantir uma experiência coerente ao jogador \cite{dormans2010adventures}. 
+    
+        O PCG surge como uma alternativa automatizada a esse processo manual. Ele se refere ao uso de algoritmos para criar dados de forma dinâmica. Ao adotar o PCG, em vez de desenhar a fase bloco a bloco, o desenvolvedor estabelece um conjunto de regras matemáticas e parâmetros de restrição, permitindo que o sistema orquestre a criação do ambiente \cite{book}.
+
+        Esses algoritmos podem operar de diversas maneiras, mas geralmente compartilham uma base técnica comum: um gerador de números pseudoaleatórios, que produz uma sequência de valores que parece aleatória, mas é calculada a partir de um valor inicial, a semente (\textit{seed}) \cite{book}. A semente é apenas o ponto de partida dessa sequência: com a mesma semente e os mesmos parâmetros, o algoritmo produz exatamente o mesmo resultado, ou seja, ele é determinístico. A variação do conteúdo vem das funções que consomem essa sequência, e a semente diferente apenas faz cada execução partir de um ponto diferente. É essa propriedade que permite, neste trabalho, repetir qualquer medição e obter os mesmos números.
+
+        Alguns termos usados ao longo do texto ficam definidos a partir daí. Um processo é chamado de estocástico quando o seu resultado depende de sorteios, como a escolha da posição de uma árvore; no computador, esses sorteios vêm do gerador pseudoaleatório e, por isso, podem ser repetidos a partir da mesma semente. Um ruído é uma função que atribui um valor a cada ponto do espaço. No ruído branco, o valor de cada ponto é sorteado de forma independente, sem relação com os vizinhos, enquanto no ruído coerente pontos próximos recebem valores próximos, o que forma manchas contínuas (Seção \ref{sec:simplex}). O Simplex Noise, usado neste trabalho, é um algoritmo de ruído coerente.
+        
+        Como citado anteriormente, a aplicação dessa técnica é versátil e não se prende a jogos. Embora este trabalho foque na geração topológica de jogos 2D, a lógica procedural alimentada por essas sementes atua em diversos outros setores da tecnologia, desde a renderização de modelos para impressão 3D até a composição de roteiros e malhas acústicas.
+
+        \subsection{Computação Evolutiva e Busca no Espaço de Soluções} \label{sec:evolutiva}
+
+        Antes de tratar da técnica adotada, é necessário separar três termos que costumam aparecer juntos na literatura, mas que se referem a coisas diferentes.
+
+        A Computação Evolutiva é o campo que reúne os métodos de otimização inspirados na seleção natural \cite{book}. Dentro dele, um Algoritmo Evolutivo é uma técnica específica, sendo o Algoritmo Genético o seu exemplo mais conhecido \cite{pontes2020evolutionary}. Esse tipo de algoritmo trabalha com uma população de soluções que se mantém de uma geração para a outra. A cada geração, as melhores soluções são escolhidas como pais e combinadas entre si por meio do cruzamento (\textit{crossover}), gerando filhos que herdam partes de cada um; em seguida, a mutação aplica pequenas alterações aleatórias nesses filhos. É essa herança entre gerações que diferencia um algoritmo evolutivo de uma simples sequência de tentativas aleatórias.
+
+        Os dois conceitos pertencem a uma categoria mais ampla, a Geração Procedural Baseada em Busca (SBPCG, do inglês \textit{Search-Based Procedural Content Generation}), que abrange qualquer método que gere candidatos, avalie-os por uma função de aptidão e selecione os melhores \cite{book}. Nessa família, o Algoritmo Evolutivo é o membro mais completo, enquanto o Gerar-e-Testar (\textit{Generate-and-Test}) é o mais simples, pois os candidatos são gerados de forma independente e apenas o de melhor nota é mantido, sem população e sem herança.
+
+        Os atributos dos inimigos também variam em até 20\% para mais ou para menos em relação ao valor-base, e os dos itens, em até 10\%, conforme o Documento de \textit{Game Design} (GDD, do inglês \textit{Game Design Document}) do protótipo (Apêndice \ref{ap:gdd}). Embora o GDD chame essa variação de mutação, trata-se apenas de um sorteio feito no momento em que a entidade é criada, sem relação com o operador genético, já que não existem pais nem herança.
+
+        \subsubsection{Função de Aptidão (\textit{Fitness Function})} \label{sec:aptidao}
+
+            A função de aptidão é a base lógica dos algoritmos de SBPCG. O objetivo dela é avaliar se um mapa gerado é viável, transformando suas características estruturais em uma nota numérica \cite{book}.
+
+            Essa avaliação é dividida entre restrições rígidas (\textit{hard constraints}) e flexíveis (\textit{soft constraints}). As restrições rígidas exigem o mínimo para o jogo funcionar. Falhas graves, como caminhos bloqueados ou desníveis que quebrem as regras da \textit{engine}, zeram ou reduzem drasticamente a nota do mapa, forçando o algoritmo a descartá-lo \cite{pontes2020evolutionary}. Já as restrições flexíveis avaliam a qualidade e o balanceamento da composição: em vez de descartar o mapa de imediato, o sistema ajusta a nota para cima ou para baixo, premiando os ambientes mais equilibrados.
+
+            Embora a função de aptidão permita separar os mapas viáveis dos inviáveis, os métodos de busca que dependem dela têm uma limitação comum: eles não garantem que encontrarão um mapa válido dentro de um tempo aceitável \cite{book}. Como notado por Pontes e Gomes \citeano{pontes2020evolutionary}{2020}, a geração pode falhar dependendo do limite de tentativas estipulado, e no Gerar-e-Testar nada impede que todos os candidatos sorteados sejam reprovados. Por isso, cada candidato passa também por uma verificação de navegabilidade, que confirma que o jogador não ficará preso em uma área sem saída.
+
+    \subsection{Algoritmos Topológicos}
+
+        A geração procedural apoia-se em algoritmos cuja função varia conforme a situação e a necessidade do projeto. No desenvolvimento de jogos, cada algoritmo costuma ter um foco específico, desde a geração e o polimento do mapa até a dinamicidade das entidades \cite{book}. Esta seção apresenta os principais algoritmos topológicos adotados neste trabalho.
+
+        \subsubsection{Ruído Coerente e Simplex Noise} \label{sec:simplex}
+
+            Enquanto as abordagens estocásticas simples geram valores aleatórios independentes para cada coordenada (ruído branco), o Ruído Coerente utiliza funções matemáticas de gradiente para garantir que pontos próximos no espaço tenham valores próximos. O resultado visual dessa técnica é uma transição suave e contínua, ideal para simular formações naturais, como biomas, relevos e mapas de calor \cite{book}.
+
+            Dentro dessa categoria, destaca-se o algoritmo Simplex Noise, desenvolvido por Ken Perlin como uma evolução otimizada do seu clássico Perlin Noise \cite{perlin2001noise}. Conforme dissecado por Gustavson \citeano{gustavson2005simplex}{2005}, a principal inovação matemática do Simplex Noise está na subdivisão do espaço. Enquanto o algoritmo clássico avalia os gradientes nos vértices de um hipercubo (um quadrado em 2D, um cubo em 3D), o Simplex Noise utiliza uma malha baseada em \textit{simplices}, a forma geométrica mais simples possível em uma dada dimensão, como um triângulo equilátero em 2D. 
+
+            Essa mudança torna o cálculo um pouco mais leve, pois cada ponto depende de menos vértices, e reduz os artefatos direcionais do ruído clássico, que tende a alinhar as formas aos eixos da grade \cite{gustavson2005simplex}. A Figura \ref{fig:grade_simplex} compara as duas grades. A diferença no número de vértices cresce com a dimensão: em $n$ dimensões, o hipercubo tem $2^n$ vértices e o \textit{simplex}, apenas $n+1$. Em 2D, são 4 contra 3, por isso, em um mapa bidimensional como o deste trabalho, o ganho de desempenho é pequeno, e o principal motivo da escolha é o aspecto mais orgânico das manchas geradas. Já em 3D, seriam 8 contra 4, e em 4D, 16 contra 5, o que explica por que a vantagem do Simplex Noise aparece principalmente em dimensões maiores \cite{gustavson2005simplex}.
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.8\textwidth]{figuras/grade_simplex.png}
+                \caption{Grade do Perlin Noise clássico, em que cada ponto $P$ depende dos gradientes dos 4 vértices do quadrado, e grade do Simplex Noise, em que depende apenas dos 3 vértices do triângulo.}
+                {Fonte: Elaborado pelo autor (2026), com base em Gustavson \citeano{gustavson2005simplex}{2005}.}
+                \label{fig:grade_simplex}
+            \end{figure}
+
+            A aplicação prática em jogos bidimensionais, no entanto, exige o fatiamento (\textit{thresholding}) dos valores contínuos do ruído, que geralmente variam entre -1 e 1, para criar uma matriz com tipos definidos de terreno. Por exemplo, pode-se determinar que valores acima de 0,5 representam um tipo de terreno e os demais, outro. Neste trabalho, o limiar separa duas superfícies em que é possível caminhar (terra e grama), e os obstáculos ficam a cargo de uma camada posterior de vegetação e pedras, como detalhado na Seção \ref{sec:renderizacao}. Assim, o gradiente contínuo é convertido em um terreno base que a \textit{engine} consegue processar antes da avaliação pela função de aptidão \cite{schaal2017procedural, book}. A Figura \ref{fig:ruidos} mostra a diferença entre o ruído branco, o Simplex Noise e o resultado do fatiamento.
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=\textwidth]{figuras/ruidos.png}
+                \caption{(a) Ruído branco, em que cada ponto é sorteado sem relação com os vizinhos; (b) Simplex Noise, em que pontos próximos têm valores próximos; (c) o mesmo Simplex Noise fatiado por um limiar, separando duas superfícies.}
+                {Fonte: Elaborado pelo autor (2026).}
+                \label{fig:ruidos}
+            \end{figure}
+
+        \subsubsection{Teoria dos Grafos e Busca de Caminhos}
+
+            Mesmo com uma topologia gerada de forma orgânica, o fluxo de navegação do jogo exige organização sistêmica. Para isso, utiliza-se a Teoria dos Grafos, abstraindo o mapa físico bidimensional em uma estrutura de dados matemática. Neste contexto, as salas geradas proceduralmente são traduzidas como vértices (ou nós), enquanto as portas ou corredores que as conectam tornam-se arestas.
+
+            Com a matriz espacial convertida em um grafo lógico, torna-se viável a aplicação de algoritmos de busca, como o A* (A-Star). Formalizado por Hart, Nilsson e Raphael \citeano{hart1968formal}{1968}, esse algoritmo calcula a rota de menor custo entre dois vértices, considerando obstáculos no caminho.
+
+            Além de encontrar caminhos, é preciso confirmar que todo o mapa gerado pode ser alcançado. Para isso, utiliza-se a busca em largura (BFS, do inglês \textit{Breadth-First Search}), que parte de um ponto e marca todas as células que podem ser alcançadas a partir dele, revelando de uma só vez se existe alguma área isolada \cite{cormen2009algoritmos}. Neste trabalho, a busca em largura é usada em dois lugares: dentro de cada sala, para verificar se todas as saídas podem ser alcançadas, e no grafo de salas, para medir a distância de cada sala até a entrada. O A* é utilizado na movimentação dos inimigos, na perseguição ao jogador.
+
+            Esses algoritmos foram escolhidos depois de testes com dois métodos comuns na geração de cavernas e masmorras. O Passeio do Bêbado (\textit{Drunkard's Walk}) parte de uma célula e caminha em direções sorteadas, escavando o chão por onde passa \cite{goandy2020no}. Já os Autômatos Celulares começam com uma grade preenchida ao acaso e, a cada rodada, mudam o estado de cada célula conforme o número de vizinhos sólidos, o que agrupa as paredes em formas de caverna \cite{johnson2010cellular}. Os problemas encontrados com esses métodos no protótipo são descritos na Seção \ref{sec:topologia}.
+
+\section{Trabalhos Relacionados}
+
+    Entre os trabalhos avaliados, destaca-se o livro \textit{Procedural Content Generation in Games} \cite{book}, que reúne vários autores da área e foi a principal base teórica deste estudo e do desenvolvimento do protótipo.
+
+    No escopo dos algoritmos evolutivos aplicados ao \textit{Level Design}, Pontes e Gomes \citeano{pontes2020evolutionary}{2020} propuseram um Algoritmo Genético para criar cenários infinitos em um jogo de plataforma 2D na Godot Engine. O diferencial foi incorporar as regras físicas do jogo na função de aptidão, simulando trajetórias de saltos para garantir que o nível pudesse ser percorrido. Esse estudo mostra uma aplicação evolutiva em ambiente semelhante, abordagem que este trabalho optou por não adotar (Seção \ref{sec:justificativa}), e também as limitações de tempo de execução em sistemas em tempo real.
+
+    Ainda no campo evolutivo, Jiang e Zhang \citeano{jiang2021interactive}{2021} combinam uma estratégia de evolução interativa a uma rede generativa adversarial (GAN, do inglês \textit{Generative Adversarial Network}) para gerar níveis de jogos 2D, mostrando que a abordagem evolutiva pode ser combinada com aprendizado profundo. O presente trabalho usa uma função de aptidão com regras explícitas, mais fácil de acompanhar e por isso mais adequada ao propósito didático.
+
+    Analisando a aplicação prática de mapas procedurais, Schaal \citeano{schaal2017procedural}{2017} mostra técnicas usadas na indústria para estruturar terrenos, como o fatiamento do ruído e o uso de máscaras para evitar cortes secos nas bordas das texturas. Ele também usa os valores do ruído como base de probabilidade para espalhar vegetação, ideia usada no protótipo para espalhar as árvores: um segundo ruído decide onde elas nascem, formando bosques.
+
+    Para organizar o fluxo de navegação, Dormans \citeano{dormans2010adventures}{2010} propõe representar a fase como um grafo de espaços (\textit{Space Graphs}), com nós e arestas, para que fases criadas de forma procedural continuem conectadas. Neste projeto, essa lógica é aplicada para mapear as salas como vértices e as passagens como arestas.
+
+    Os trabalhos citados acima se concentram no conteúdo gerado, sem mostrar o processo de geração a quem usa o sistema. É válido citar também as ferramentas de iniciativa mista, descritas por Liapis, Smith e Shaker \citeano{liapis2016mixed}{2016}, como o Tanagra e o Sentient Sketchbook, em que o designer e o gerador constroem a fase juntos, com o designer editando e o sistema propondo ou completando o conteúdo. Nessas ferramentas, parte do processo aparece na tela, porém o objetivo é ajudar a criar a fase, e não explicar o algoritmo por trás dela. Este trabalho parte das mesmas técnicas de geração, mas coloca o foco em tornar o processo visível para quem está aprendendo, passo a passo e sob controle do usuário.
+
+\section{Metodologia}
+
+    Este trabalho caracteriza-se como uma pesquisa de natureza aplicada, com abordagem quantitativa e avaliação por inspeção \cite{gil2002como}. A validação combina duas partes: as medições extraídas do próprio gerador, por meio de testes automatizados, e uma inspeção heurística conduzida pelo autor, orientada por critérios definidos antes da análise. Não foram realizados testes com usuários, uma vez que o escopo do trabalho se concentra na viabilidade do gerador e na visibilidade do seu processo, deixando a medição do seu efeito sobre o aprendizado para trabalhos futuros. A metodologia foi conduzida em etapas sequenciais, compreendendo as fases de Pesquisa (Seção \ref{sec:pesquisa}), Concepção e Regras de Design (Seção \ref{sec:concepcao}), Escolha da Técnica de Geração (Seção \ref{sec:justificativa}), Desenvolvimento do Software (Seção \ref{sec:desenvolvimento}) e Avaliação do protótipo gerado (Seção \ref{sec:avaliacao}).
+
+\subsection{Pesquisa} \label{sec:pesquisa}
+
+    A pesquisa bibliográfica partiu do livro de Shaker et al. \citeano{book}{2016}, principal referência da área, e das obras citadas por ele, e foi complementada por buscas no Google Acadêmico e na IEEE Xplore. Nessas buscas, foram priorizados artigos revisados por pares, publicados em eventos e periódicos da área, que tratassem da geração de mapas em jogos 2D, da busca por aptidão ou da visualização de algoritmos no ensino.
+
+\subsection{Concepção e Regras de Design} \label{sec:concepcao}
+
+    Antes do desenvolvimento na Godot Engine, a estrutura do protótipo foi definida no GDD \cite{schell2014art}, apresentado no Apêndice \ref{ap:gdd}. O jogo foi projetado em 2D com visão de cima (\textit{Top-Down}), em que a câmera olha o cenário de cima para baixo, no gênero \textit{Dungeon Crawler}, em que o jogador explora uma masmorra sala por sala enfrentando inimigos e coletando itens, com elementos de \textit{Roguelike}, gênero marcado pela geração de um novo mapa a cada partida e pelo reinício completo em caso de derrota. O protótipo opera em dois modos. O Modo Jogo serve para testar a jogabilidade, e o Modo Observador, para acompanhar a geração passo a passo. As interações limitam-se a movimentação, ataque, esquiva e coleta de itens, para que a complexidade do sistema fique concentrada na geração dos cenários.
+
+    O cenário é composto por uma masmorra formada por várias salas ligadas entre si, em que a distância de cada sala até a entrada define a dificuldade, e a sala mais distante se torna a sala final. A passagem entre as salas é feita por aberturas na vegetação, que levam o jogador à sala seguinte.
+
+    Alguns termos do jogo são usados no restante do texto. O bioma é o tema visual e de parâmetros de uma sala, como a Clareira ou o Pântano. A clareira é o espaço aberto da sala, cercado pela mata, em que o jogador se move. Na masmorra, o tronco é o caminho principal que sai da entrada, e os ramos são os caminhos laterais que saem dele. Um bosque é um grupo de árvores próximas. Os itens são objetos coletáveis, como poções de cura, e o entulho reúne as pedras e os arbustos que bloqueiam a passagem. O chefe é o inimigo mais forte, que guarda a sala final.
+
+\subsection{Escolha da Técnica de Geração} \label{sec:justificativa}
+
+            Este protótipo adota o Gerar-e-Testar no lugar de um Algoritmo Evolutivo completo por três motivos práticos: o primeiro é o propósito didático do trabalho. O Modo Observador precisa mostrar o processo de busca de uma forma que o usuário consiga acompanhar e, no Gerar-e-Testar, cada candidato recebe uma nota e a tela muda apenas quando um deles supera o melhor anterior. Um algoritmo evolutivo, por outro lado, exigiria representar ao mesmo tempo a população, os pais escolhidos e os cruzamentos, o que tornaria a visualização bem mais difícil de entender \cite{santos2021formigas}.
+
+            O segundo motivo está nos próprios mapas deste protótipo, que não se beneficiariam do cruzamento, já que, como o terreno é gerado por ruído coerente, juntar a metade de um mapa com a metade de outro cria um corte seco na emenda, desfazendo justamente a continuidade que motivou o uso do Simplex Noise (Seção \ref{sec:simplex}).
+
+            Por fim, o terceiro motivo é o tempo de execução, uma vez que a geração acontece durante a transição entre salas e o Gerar-e-Testar consome sempre o mesmo número de candidatos, enquanto um algoritmo evolutivo repetiria esse custo a cada nova geração.
+
+\subsection{Desenvolvimento} \label{sec:desenvolvimento}
+
+    A arquitetura e o fluxo de decisão do processo de geração podem ser visualizados na Figura \ref{fig:fluxo_geracao}. O modelo foi construído com base na SBPCG e no Gerar-e-Testar \cite{book}. A masmorra é montada uma vez por partida, expandindo-se em ramos a partir da entrada e sem fechar ciclos, de forma que ela já nasce conectada, ou seja, toda sala pode ser alcançada a partir da entrada, o que a BFS usada para medir a profundidade confirma. Já cada sala é gerada quando o jogador chega até ela: são sorteados 15 candidatos (número justificado na Seção \ref{sec:metricas}), cada um recebe uma nota, e o de maior nota é desenhado na tela.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.9\textwidth]{Fluxo.png}
+        \caption{Fluxograma da geração em dois níveis, do início da partida até a sala pronta: a masmorra, montada uma vez por partida, e cada sala, gerada quando é visitada. Cada candidato é sorteado do zero, sem herdar nada do anterior.}
+        {Fonte: Elaborado pelo autor (2026).}
+        \label{fig:fluxo_geracao}
+    \end{figure}
+
+   Prosseguindo com a parte de desenvolvimento, após a filtragem dos referenciais utilizados na pesquisa, o projeto partiu para a aplicação dentro da \textit{engine} selecionada, a Godot. Esta foi escolhida devido à adesão crescente da comunidade de código aberto e à recente migração no mercado de desenvolvimento de jogos causada por mudanças comerciais em \textit{engines} proprietárias concorrentes, como a controversa tentativa de cobrança por instalação (\textit{Runtime Fee}) anunciada pela Unity em 2023 \cite{francis2023unity}, que gerou forte insegurança financeira para desenvolvedores independentes. A cobrança foi cancelada pela empresa em setembro de 2024 \cite{bromberg2024unity}, porém, nesse intervalo, muitos desenvolvedores já tinham passado a considerar alternativas de código aberto. Além disso, a ferramenta destaca-se pela sua simplicidade para iniciantes em preparar ambientes tanto 2D como 3D, o que também pesa no propósito didático, já que, sendo a Godot gratuita e de código aberto, qualquer estudante pode abrir o projeto, ler o código e alterar os parâmetros da geração. Para orientar quem for explorar o código, o projeto inclui ainda um manual (Apêndice \ref{ap:manual}), que explica cada parte do gerador, indica quais valores alterar para mudar a geração e mostra, por meio de medições, o que acontece no jogo a cada mudança.
+
+    Ainda dentro do âmbito de desenvolvimento, para que o protótipo atingisse qualidade visual satisfatória e livre de restrições de autoria, realizou-se a curadoria de pacotes de \textit{assets} sob licenças abertas, complementados por \textit{sprites} editados e montados para o projeto por meio de ferramentas de manipulação gráfica \cite{krita, photoshop, aseprite}. Foram usados os pacotes \textit{Free Field Enemies}, \textit{Free Top-Down Hunt Animals} e \textit{Free Slime Mobs}, da CraftPix\footnote{\url{https://craftpix.net}}, \textit{Pixel Art Top Down Basic}, de Cainos\footnote{\url{https://cainos.itch.io/pixel-art-top-down-basic}}, \textit{Mystic Woods}, de Game Endeavor\footnote{\url{https://game-endeavor.itch.io/mystic-woods}}, \textit{Ninja Adventure}, de Pixel-Boy e AAA\footnote{\url{https://pixel-boy.itch.io/ninja-adventure-asset-pack}}, o personagem \textit{8-direction Top Down Character}, de Gamekrazzy\footnote{\url{https://gamekrazzy.itch.io/8-direction-top-down-character}}, e a fonte BoldPixels, de YukiPixels\footnote{\url{https://yukipixels.itch.io/boldpixels}}. As licenças de cada pacote estão registradas no repositório do projeto.
+
+    Com os elementos gráficos e a documentação de \textit{design} definidos, a produção unificou esses recursos utilizando a linguagem nativa da \textit{engine}, o GDScript, para implementar a lógica matemática dos algoritmos de geração procedural escolhidos. Esse modelo lógico autoral foi desenvolvido iterativamente ao longo da pesquisa para contornar as limitações estruturais observadas nos testes preliminares com métodos puramente estocásticos.
+
+    \subsubsection{Modo Observador} \label{sec:observador}
+
+    Considerando o caráter didático do protótipo, o Modo Observador foi estruturado para permitir acompanhar, etapa por etapa, o comportamento de cada algoritmo. Diferente da execução instantânea de uma partida normal, este modo isola a geração e a apresenta em três etapas, como mostra a Figura \ref{fig:modo_observador}, além de desenhar anotações diretamente sobre o mapa, que podem ser ligadas e desligadas pelo usuário.
+
+    Na primeira etapa, a disputa entre candidatos, cada candidato aparece na tela com a sua nota, a melhor nota obtida até o momento e a indicação de que as saídas podem ou não ser alcançadas. A tela só muda quando surge um candidato melhor que o anterior, o que permite ao usuário perceber como a seleção funciona.
+
+    Na segunda etapa, a construção do mapa escolhido é refeita passo a passo em seis fases (o ruído, o recorte do formato da sala, os lagos, as trilhas das saídas, a vegetação e os detalhes do chão), e o usuário pode pausar, mudar a velocidade e avançar ou voltar um passo por vez.
+
+    Por fim, na terceira etapa, cada inimigo, item ou arma é apresentado com o tipo sorteado, seus atributos e a regra de posicionamento que foi respeitada, como por exemplo a distância mínima da entrada da sala.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.92\textwidth]{figuras/tela_observador.png}
+        \caption{Modo Observador em execução: a sala inteira enquadrada, as anotações sobre o mapa, a nota de cada candidato e o gráfico da evolução das notas ao longo dos 15 candidatos.}
+        {Fonte: Elaborado pelo autor (2026).}
+        \label{fig:modo_observador}
+    \end{figure}
+
+    Durante a geração, a câmera enquadra a clareira inteira e o avatar permanece parado e, concluídas as três etapas, o usuário pode percorrer a sala e atravessar as saídas para acompanhar a geração das salas seguintes, com o avatar invencível.
+
+\subsubsection{Manual do Código} \label{sec:manual}
+
+    O manual do código (Apêndice \ref{ap:manual}) é a segunda parte do guia e foi escrito para quem deseja abrir o projeto, entender como uma sala é gerada e alterar a geração para ver o que acontece, sem precisar conhecer o projeto previamente. O primeiro capítulo percorre o caminho de uma sala do começo ao fim, na mesma ordem em que o código é executado, enquanto do segundo ao oitavo cada capítulo trata de uma parte do gerador (o terreno, a nota e a busca, as formas e os biomas, a masmorra, as entidades, o desenho na tela e o Modo Observador), explicando o que ela faz, quais valores podem ser alterados e o que acontece no jogo quando cada um muda. Os capítulos trazem também receitas de alteração, como a criação de um bioma ou de um formato de sala novo, e o último reúne exercícios com o resultado esperado, ficando a descrição de cada função do código no repositório, ao lado do código que ela descreve.
+
+    Os efeitos descritos no manual foram medidos com uma ferramenta de experimentos do próprio projeto (\texttt{ferramentas/experimentos/rodar.py}), que copia o projeto, troca o valor indicado e gera 60 salas com as mesmas sementes, antes e depois da mudança. Inclusive, o leitor pode usar a mesma ferramenta para medir as suas próprias alterações.
+
+\subsection{Avaliação} \label{sec:avaliacao}
+
+    A validação do protótipo combinou a medição automatizada do gerador com uma inspeção heurística. Na parte quantitativa, testes executados diretamente na \textit{engine} coletaram as seguintes métricas:
+
+    \begin{itemize}
+    \item \textbf{Aprovação por Candidato:} a proporção de candidatos que atendem a todas as regras obrigatórias.
+    \item \textbf{Convergência por Sala:} a proporção de salas cujo mapa escolhido, entre os 15 candidatos, atende a todas as regras obrigatórias.
+    \item \textbf{Desempenho Computacional:} o tempo médio, em milissegundos, para gerar uma sala com os seus 15 candidatos.
+    \item \textbf{Navegabilidade Estrutural:} a verificação de que todas as saídas de cada sala podem ser alcançadas e de que a masmorra está conectada da entrada até a sala final.
+    \item \textbf{Variedade e Consistência:} o quanto as salas variam em quantidade de obstáculos e de terra, e se os atributos sorteados respeitam os limites definidos no GDD.
+    \end{itemize}
+
+    As medições utilizam três conjuntos de salas, cada um com um propósito diferente. As duas métricas de aprovação usam 400 salas em que o número de saídas varia de propósito, de duas a quatro, por ser esse o fator que mais influi na aprovação, enquanto a comparação do número de candidatos usa outras 400 salas, todas retangulares, da clareira e com quatro saídas, para que somente o número de candidatos mude entre as medições. As demais medidas usam as 350 salas de 25 masmorras completas, que reproduzem o jogo com os biomas e os formatos sorteados como em uma partida. A medida do caminho entre saídas considera apenas as 253 delas que têm duas saídas ou mais, já que uma sala com uma única saída não tem caminho entre saídas.
+
+    Os tempos foram medidos diretamente no código, sem depender da taxa de quadros da tela.
+
+    \subsubsection{Inspeção Heurística} \label{sec:inspecao_heuristica}
+
+    A inspeção foi conduzida pelo autor ao longo do desenvolvimento, sobre salas geradas com sementes variadas, nos cinco biomas e nos quatro formatos de sala, e cada sala foi examinada no Modo Jogo e no Modo Observador segundo os critérios da Tabela \ref{tab:criterios_inspecao}. Cada problema encontrado foi registrado, corrigido e, sempre que possível, verificado depois por um teste automatizado, para que o achado deixasse de depender apenas da observação visual. O critério de controle do usuário, em particular, funciona na prática como um teste funcional, já que pausar, voltar e avançar a geração foi verificado também por testes automáticos, e não apenas pela inspeção. Os resultados consolidados de ambas as partes de avaliação são apresentados na Seção \ref{sec:metricas}.
+
+    \begin{table}[htbp]
+    \centering
+    \small
+    \caption{Critérios adotados na inspeção heurística do protótipo.}
+    \label{tab:criterios_inspecao}
+    \vspace{0.15cm}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{7.4cm}|>{\raggedright\arraybackslash}p{3.0cm}|}
+    \hline
+    \textbf{Critério} & \textbf{Pergunta de inspeção} & \textbf{Base} \\ \hline
+    Navegabilidade & O jogador alcança todas as saídas sem ficar preso? & \cite{book} \\ \hline
+    Coerência visual & As transições de terreno e as quinas encaixam sem cortes? & \cite{schaal2017procedural} \\ \hline
+    Integridade dos objetos & Algum objeto se sobrepõe a outro ou fica escondido sob a copa? & Seção \ref{sec:renderizacao} \\ \hline
+    Legibilidade da cena & A ordem de desenho (frente/atrás) é sempre correta? & Seção \ref{sec:renderizacao} \\ \hline
+    Variedade & Sementes diferentes geram salas perceptivelmente diferentes? & \cite{book} \\ \hline
+    Visibilidade do processo & O Modo Observador mostra cada decisão do gerador de forma compreensível? & Objetivo didático \\ \hline
+    Controle do usuário & É possível pausar, voltar e avançar a geração sem quebrar o estado? & Objetivo didático \\ \hline
+    Correção do manual & Cada alteração indicada no manual produz o efeito descrito? & Objetivo didático \\ \hline
+    \end{tabular}
+    \par\smallskip Fonte: Elaborado pelo autor (2026).
+    \end{table}
+    
+\section{Desenvolvimento e Resultados}
+
+    Nesta seção, detalha-se a implementação do protótipo utilizando a Godot Engine \cite{godotdocs} (versão 4.6.2) e a linguagem GDScript, bem como os achados da inspeção heurística e os resultados experimentais obtidos na validação da geração orgânica e da navegabilidade dos mapas. 
+
+    O desenvolvimento do protótipo mostrou que o principal desafio da geração procedural está na passagem da teoria matemática para o \textit{Level Design} funcional, exigindo a combinação de algoritmos diferentes conforme o objetivo de cada etapa.
+
+\subsection{Geração Topológica: Ruído Coerente e Seleção por Aptidão} \label{sec:topologia}
+
+Nos primeiros testes, foram usadas abordagens puramente aleatórias, como o Passeio do Bêbado (\textit{Drunkard's Walk}) \cite{goandy2020no} e os Autômatos Celulares \cite{johnson2010cellular}, que geraram caminhos sobrepostos, ilhas desconexas e corredores estreitos que bloqueavam o jogador, e corrigir isso com regras extras dentro desses métodos deixava o código cada vez mais complicado.
+
+Por isso, o terreno base do protótipo passou a utilizar o Ruído Coerente, no caso o Simplex Noise \cite{perlin2001noise}, que a própria Godot já oferece pronto para uso \cite{godotdocs}. Diferente desses métodos, o ruído agrupa o terreno em manchas contínuas de terra e de grama.
+
+Cada candidato é construído em seis passos sobre uma grade de 40 por 25 células. Primeiro, o Simplex Noise define o que é terra e o que é grama; em seguida, os cantos da sala são recortados conforme o formato sorteado, e pequenos lagos são abertos no meio da grama. Depois, uma trilha de terra é aberta diante de cada saída, entrando seis células na sala, e nada sólido pode ser colocado sobre ela. Por fim, são plantadas as árvores e, junto à grama, as pedras e os arbustos, e o chão recebe pequenos detalhes de flores. A Figura \ref{fig:seis_passos} mostra uma mesma sala depois de cada passo.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/seis_passos.png}
+    \caption{Os seis passos da construção de um candidato, em uma sala em L com três saídas, reconstruídos a partir do registro de eventos usado pelo Modo Observador. A terra está em marrom, a grama em verde, os lagos em azul e a mata fechada em preto.}
+    {Fonte: Elaborado pelo autor (2026).}
+    \label{fig:seis_passos}
+\end{figure}
+
+Para variar a aparência das salas, o protótipo conta com cinco biomas (Clareira, Bosque de Outono, Bosque Nevado, Cerrado Seco e Pântano) e quatro formatos de sala (Retângulo, L, T e Cruz), mostrados nas Figuras \ref{fig:biomas} e \ref{fig:formas}. Os biomas não trazem um algoritmo novo e apenas alteram alguns valores usados pelo gerador, como a quantidade de grama, de árvores e de pedras.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figuras/biomas.png}
+    \caption{Os cinco biomas: Clareira, Bosque de Outono, Bosque Nevado, Cerrado Seco e Pântano.}
+    {Fonte: Imagens retiradas do projeto do autor (2026).}
+    \label{fig:biomas}
+\end{figure}
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figuras/formas_salas.png}
+    \caption{Os quatro formatos de sala (Retângulo, L, T e Cruz), com a fração da área que fica livre para o jogador.}
+    {Fonte: Imagens retiradas do projeto do autor (2026).}
+    \label{fig:formas}
+\end{figure}
+
+Para garantir que a topologia gerada fosse também jogável, o Gerar-e-Testar foi utilizado como validador de \textit{design}, pelos motivos expostos na Seção \ref{sec:justificativa}. O sistema gera 15 candidatos independentes para cada sala e os avalia pela função de aptidão (Seção \ref{sec:aptidao}), com base em dois critérios principais:
+
+\begin{itemize}
+    \item \textbf{Prevenção de Obstruções:} mapas em que pedras ou arbustos bloqueiam as trilhas, ou em que alguma saída não pode ser alcançada, recebem penalidades severas na nota final.
+    \item \textbf{Controle de Quantidade:} o algoritmo estabelece um mínimo e um máximo de árvores e pedras, rejeitando salas vazias demais ou cheias demais. No mapa escolhido, os inimigos e itens são sorteados entre as células livres, longe da entrada e fora da sombra das copas.
+\end{itemize}
+
+No protótipo, a nota de cada candidato é calculada de forma simples. Árvores, pedras e arbustos somam pontos enquanto estiverem em uma quantidade adequada, e o excesso passa a retirar pontos. Já as falhas graves, como uma saída inalcançável, poucas árvores ou pedras soltas no meio das trilhas, recebem penalidades altas o bastante para que o candidato perca para qualquer outro sem esses problemas. A falta de árvores está entre as falhas graves, e não entre as flexíveis, por uma decisão de \textit{design}: as árvores são o principal obstáculo e a principal referência visual da sala, e uma sala sem elas deixa de ser a clareira na mata em que o jogo se baseia, virando um campo aberto sem cobertura nem pontos de referência. Nas salas com formato recortado, essas quantidades são reduzidas na proporção da área disponível ao jogador.
+
+A Equação \ref{eq:aptidao} resume o cálculo da nota $F(M)$ de um mapa $M$ com os valores da Clareira, em que $n_a$ é o número de árvores, $n_e$ o de pedras e arbustos, $n_i$ o de pedras e arbustos soltos no meio da terra, longe da grama, e $c$ a porcentagem da área livre que pode ser alcançada a partir das saídas. As três primeiras parcelas são as restrições rígidas e as duas últimas, as flexíveis, que premiam até 8 árvores e 12 pedras e arbustos, o que leva a nota máxima a 144.
+
+\begin{equation}
+\label{eq:aptidao}
+\begin{aligned}
+F(M) = {} & -5000\cdot[\text{saída inalcançável}] - 20\cdot\max(0,\, 95 - c) - 200\cdot n_i \\
+& + A(n_a) + E(n_e), \\[4pt]
+A(n_a) = {} & \begin{cases} -1000, & n_a < 3 \\ 15\, n_a, & 3 \le n_a \le 8 \\ -50\,(n_a - 8), & n_a > 8 \end{cases}
+\qquad
+E(n_e) = \begin{cases} 2\, n_e, & n_e \le 12 \\ -20\,(n_e - 12), & n_e > 12 \end{cases}
+\end{aligned}
+\end{equation}
+
+Os limites 3, 8 e 12 são multiplicados pela fração da área livre nos formatos recortados, e alguns biomas alteram esses valores. O cálculo detalhado e um exemplo estão no GDD (Apêndice \ref{ap:gdd}).
+
+\subsection{Transição entre Tiles e Reserva Espacial} \label{sec:renderizacao}
+
+A passagem dos dados brutos da matriz para o ambiente gráfico 2D exigiu corrigir problemas de encaixe visual e de sobreposição entre objetos.
+
+O primeiro problema surgiu na transição entre texturas do terreno. Conforme apontado por Schaal \citeano{schaal2017procedural}{2017}, aplicar os dados de ruído diretamente ao mapa sem máscaras de transição gera cortes secos nas bordas. A tentativa inicial de resolver a passagem entre terra e grama com estruturas condicionais (\textit{if/elif}) gerava erros de prioridade, e mapear manualmente cada quina interna e externa tornou-se inviável. A solução foi adotar o \textit{autotiling} por máscara de bits (\textit{bitmasking}), que atribui pesos binários aos vizinhos de cada bloco e converte a vizinhança em um identificador numérico para buscar a peça correspondente no \textit{tileset}.
+
+A primeira versão considerava apenas os quatro vizinhos diretos de cada bloco, o que não bastou para diferenciar alguns tipos de quina e fazia o erro de encaixe reaparecer nos cantos. A versão final passou a considerar também os quatro vizinhos diagonais, chegando a 47 combinações de peças, técnica conhecida como \textit{blob autotiling}, o que eliminou as condições manuais e suavizou as fronteiras entre terra e grama. O funcionamento detalhado dessa técnica está descrito no GDD (Apêndice \ref{ap:gdd}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figuras/matriz_base_chao.png}
+    \hfill
+    \includegraphics[width=0.48\textwidth]{figuras/matriz_reserva_espacial.png}
+    \caption{Camadas de desenho e Reserva Espacial. À esquerda, o terreno base com as transições entre terra, grama e água. À direita, as árvores e pedras, com a área da copa reservada na matriz, por onde o jogador pode passar, mas onde nada mais pode ser colocado.}
+    {Fonte: Imagens retiradas do projeto do autor (2026).}
+    \label{fig:camadas_zindex}
+\end{figure}
+
+    O segundo problema foi a sobreposição de elementos na camada superior, mostrada na Figura \ref{fig:camadas_zindex}. Como a matriz inicialmente não representava o volume da arte, apenas a célula do tronco ficava ocupada e, por isso, pedras e arbustos eram colocados em locais incoerentes, como dentro da copa de uma árvore ou encostados em outros objetos, ficando a arte de um desenhada por cima da do outro, o que parecia um erro visual. Para resolver isso, foi criada a Reserva de Espaço, em que as células cobertas pela copa de uma árvore recebem o valor negativo $-2$ na matriz, avisando ao gerador que aquele espaço continua livre para caminhar, mas já está visualmente ocupado.
+
+    Com o protótipo mais completo, esse conceito precisou ser estendido, pois, como a árvore só bloqueia o movimento no tronco (para que o jogador possa passar por trás da copa), os blocos sob a folhagem continuavam disponíveis para o sorteio de inimigos e itens, que acabavam nascendo escondidos. A correção foi retirar do sorteio as células da área reservada e, como essas células deixam de ser candidatas, uma entidade não tem como nascer sob uma copa, o que foi confirmado por um teste com 1.937 entidades em 25 masmorras, em que nenhuma apareceu ali.
+
+    Também foi necessário organizar a ordem de desenho dos objetos, que estava espalhada em vários arquivos e fazia alguns itens aparecerem por cima das árvores. A solução foi deixar todos os objetos do chão no mesmo nível de desenho e ligar, no nó que os agrupa, a propriedade \textit{Y-Sort} da Godot, com a qual a própria \textit{engine} desenha na frente o objeto que está mais abaixo na tela.
+
+\subsection{Arquitetura Modular e Grafo de Salas} \label{sec:arquitetura}
+
+Para facilitar a manutenção do código e o uso didático do projeto, o sistema foi organizado seguindo o Princípio da Responsabilidade Única (SRP, do inglês \textit{Single Responsibility Principle}) \cite{martin2003agile}. A arquitetura foi dividida em quatro camadas, com um módulo para cada conceito, como mostra a Figura \ref{fig:diagrama_arquitetura}. O núcleo lógico (\texttt{pcg/}) não depende de nós visuais da \textit{engine}, o que permite rodar os geradores e validadores diretamente em scripts de teste sem abrir interface gráfica. A Tabela \ref{tab:arquitetura_srp} resume o papel de cada camada e os módulos que fazem parte dela.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Diagrama_Arquitetura.png}
+    \caption{Arquitetura modular do protótipo em quatro camadas (32 módulos). O núcleo lógico (azul) não acessa a tela; a camada de mundo (laranja) converte a matriz em cena; a interface (lilás) controla o fluxo da partida; as entidades (verde) usam os atributos já sorteados.}
+    {Fonte: Elaborado pelo autor (2026).}
+    \label{fig:diagrama_arquitetura}
+\end{figure}
+
+        \begin{table}[!htb]
+        \centering
+        \small
+        \caption{Separação de responsabilidades (SRP) na arquitetura do protótipo.}
+        \label{tab:arquitetura_srp}
+        \vspace{0.15cm}
+        \begin{tabular}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{4.4cm}|p{6.8cm}|}
+        \hline
+        \textbf{Camada} & \textbf{Módulos} & \textbf{Responsabilidade} \\ \hline
+        \textbf{Núcleo lógico} \newline \texttt{pcg/} & \texttt{PCGCore}, \texttt{Terreno}, \texttt{Aptidao}, \texttt{Navegabilidade}, \texttt{Corredores}, \texttt{MatrizSala}, \texttt{Perfis}, \texttt{Planejamento}, \texttt{GrafoSalas}, \texttt{Biomas}, \texttt{Formas} & Decidir o conteúdo: gerar e selecionar candidatos, definir bioma e formato da sala, validar a navegabilidade, planejar posição e atributos das entidades e montar o grafo da masmorra. \\ \hline
+        \textbf{Mundo} \newline \texttt{mundo/} & \texttt{GeradorMapa}, \texttt{Autotile}, \texttt{Decoracoes}, \texttt{EntidadesDaSala}, \texttt{ModoObservador}, \texttt{DepuradorAStar}, \texttt{Ambiente}, \texttt{Efeitos} & Traduzir a matriz em cena: \textit{autotiling} por máscara de bits, objetos ordenados por profundidade, instanciação das entidades, supervisão das rotas A* e a ferramenta didática. \\ \hline
+        \textbf{Interface} \newline \texttt{interface/} & \texttt{Main}, \texttt{Hud}, \texttt{FundoParallax}, \texttt{Vinheta}, \texttt{MenuInicial}, \texttt{MenuPausa}, \texttt{MenuOpcoes}, \texttt{Minimapa} & Conduzir a partida (menus, opções de tela, minimapa, transições, vitória e derrota) e as camadas de tela. \\ \hline
+        \textbf{Entidades} \newline \texttt{entidades/} & \texttt{Jogador}, \texttt{Inimigo}, \texttt{ItemCura}, \texttt{ArmaNoChao}, \texttt{Saida} & Comportamento das entidades, a partir de atributos já sorteados pelo núcleo. \\ \hline
+        \end{tabular}
+        \par\smallskip Fonte: Elaborado pelo autor (2026).
+        \end{table}
+
+        Essa divisão foi feita como uma refatoração, com o protótipo já funcionando, separando os arquivos maiores em módulos menores sem mudar o seu comportamento, e, para garantir que a mudança não alterasse os mapas gerados, foram criados testes automáticos que comparam a geração antes e depois de cada alteração. Esses testes, inclusive, ajudaram a encontrar um defeito que já existia, em que as paredes invisíveis da borda se acumulavam a cada troca de sala.
+
+        A masmorra é representada como um grafo, em que cada sala é um vértice e cada passagem é uma aresta, e uma BFS calcula a distância de cada sala até a entrada (Figura \ref{fig:masmorra_grafo}). Essa distância, chamada de profundidade, controla a progressão da partida, definindo a quantidade e o tipo dos inimigos, os itens e armas sorteados e a escolha da sala mais distante para receber o chefe final.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figuras/masmorra_grafo.png}
+    \caption{Uma masmorra gerada, vista como grafo no Modo Observador: cada sala é um vértice, numerado pela profundidade calculada pela BFS, a partir da entrada até a sala final, do chefe.}
+    {Fonte: Imagens retiradas do projeto do autor (2026).}
+    \label{fig:masmorra_grafo}
+\end{figure}
+
+        Como todas as salas saem do mesmo gerador, havia o risco de parecerem muito parecidas durante a exploração. Para dar noção visual de avanço, a profundidade no grafo também ajusta a iluminação da sala, que passa de tons quentes na entrada para tons frios nas salas mais fundas, além de sortear biomas e contornos diferentes para os ramos laterais (Figura \ref{fig:paleta_profundidade}). Dessa forma, o jogador percebe a profundidade da sala pela cor e pelo minimapa, sem depender apenas de texto na interface.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figuras/paleta_profundidade.png}
+    \caption{Progressão visual pela profundidade: da sala inicial, em tons quentes e sem inimigos, até a sala final, em tons mais frios e guardada pelo chefe.}
+    {Fonte: Imagens retiradas do projeto do autor (2026).}
+    \label{fig:paleta_profundidade}
+\end{figure}
+
+\subsection{Entidades, Progressão e Restrições de \textit{Design}} \label{sec:entidades}
+
+A geração de entidades inclui o sistema de combate com armas equipáveis descrito no GDD (Apêndice \ref{ap:gdd}). O jogo conta com cinco perfis de inimigos comuns, quatro itens consumíveis e seis estilos de armas, todos com probabilidades de sorteio ajustadas pela profundidade da sala. Na sala final, nasce um chefe com animações em oito direções (caminhada, ataque com bote e repouso), sorteado entre quatro variantes (\textit{Fênix Rubra}, \textit{Titã de Magma}, \textit{Devorador Abissal} e \textit{Cervo Ancestral}).
+
+Quando o jogador se aproxima de um inimigo ou o ataca, o inimigo passa a persegui-lo pela sala usando o A*. Para que o movimento pareça natural, cada tipo de terreno tem um custo diferente: as trilhas de terra são o caminho preferido, a água é evitada pelos inimigos que não voam e as bordas dos obstáculos ficam um pouco mais caras, o que faz os inimigos contornarem as quinas sem ficarem presos. As rotas podem ser visualizadas durante a partida pela tecla F2 (Figura \ref{fig:astar_jogo}), e os valores usados estão no GDD.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/astar_jogo.png}
+    \caption{(a) Rota calculada pelo A* para a perseguição, exibida durante a partida pela tecla F2; (b) custo de cada tipo de terreno usado pelo A*.}
+    {Fonte: Imagens retiradas do projeto do autor (2026).}
+    \label{fig:astar_jogo}
+\end{figure}
+
+As seis armas foram equilibradas em quatro atributos (dano, alcance, velocidade de ataque e largura do golpe), seguindo a regra de que nenhuma arma deveria ser melhor que outra em todos eles ao mesmo tempo. Para manter esse equilíbrio, o dano de cada arma foi ajustado junto com o tempo entre golpes, de modo que o dano por segundo, em relação à espada, fique próximo de 1: a adaga tem 1,13, mas o menor alcance (0,80); o machado, 1,03, e o martelo, 1,05, compensam a lentidão com golpes mais largos (1,45 e 1,65); e o sabre, 0,74, e a lança, 0,83, trocam dano por segundo por alcance (1,35 e 1,55). Um teste automático comparou todas as armas entre si e confirmou a regra: cada arma tem uma vantagem própria, e trocar de arma continua sendo uma escolha do jogador.
+
+Os inimigos, itens e armas são definidos como entradas de dicionários em um único arquivo de dados (\texttt{pcg/perfis.gd}), separado da lógica de posicionamento. Por isso, acrescentar um tipo novo exige apenas uma nova entrada com os seus atributos e pesos de sorteio, e o capítulo 6 do manual (Apêndice \ref{ap:manual}) traz essa receita passo a passo.
+
+\subsection{Resultados da Inspeção Heurística e Métricas Obtidas} \label{sec:metricas}
+
+A Tabela \ref{tab:achados_inspecao} reúne os resultados da inspeção heurística para todos os oito critérios definidos na Seção \ref{sec:inspecao_heuristica}, relacionando cada achado ao critério correspondente, à solução implementada e à forma como a correção foi validada. No critério de Variedade, nenhum problema de repetição estrutural foi registrado nas inspeções após a parametrização dos cinco biomas e dos quatro formatos de contorno, o que a Figura \ref{fig:alcance} confirma.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resultados da inspeção heurística conduzida durante o desenvolvimento.}
+\label{tab:achados_inspecao}
+\vspace{0.15cm}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{3.7cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
+\hline
+\textbf{Achado} & \textbf{Critério} & \textbf{Correção aplicada} & \textbf{Verificação} \\ \hline
+Quinas com encaixe errado entre terra e grama & Coerência visual & Uso do \textit{blob autotiling} de 47 peças & Inspeção visual nos cinco biomas \\ \hline
+Inimigos e itens nascendo escondidos sob as copas & Integridade dos objetos & Sorteio passou a respeitar a área reservada da copa & Nenhum caso em 1.937 entidades \\ \hline
+Objetos do chão desenhados por cima das árvores & Legibilidade da cena & Mesmo nível de desenho para os objetos do chão, ordenados pelo \textit{Y-Sort} & Inspeção visual \\ \hline
+Paredes invisíveis se acumulando a cada troca de sala & Navegabilidade & Remoção das paredes antigas na transição & Teste automático da cena \\ \hline
+Áreas desconectadas com \textit{Drunkard's Walk} e Autômatos Celulares & Navegabilidade & Troca pelo Simplex Noise, com trilhas abertas a partir das saídas & Nenhuma saída inalcançável em 350 salas \\ \hline
+Penalidades difíceis de perceber na primeira versão do Observador & Visibilidade do processo & Anotações desenhadas sobre o mapa e nota detalhada de cada candidato & Inspeção nas três etapas \\ \hline
+Entidades continuando na tela ao voltar passos na linha do tempo & Controle do usuário & Remoção das entidades ao retroceder & Teste de avanço e recuo \\ \hline
+Tela escura ao trocar de sala no Modo Observador & Controle do usuário & Transição passou a abrir antes da geração observada & Teste automático do fluxo \\ \hline
+Imagem da arquitetura e uma referência de seção desatualizadas no manual & Correção do manual & Imagem refeita e referência corrigida & Os seis exemplos do manual, refeitos com a ferramenta de experimentos, deram os mesmos valores \\ \hline
+Arma e melhorias mantidas de uma masmorra para outra & Integridade dos objetos & Personagem recriado a cada nova masmorra & Teste automático \\ \hline
+Nenhum problema de repetição entre salas & Variedade & Nenhuma correção necessária & Cada bioma numa região própria (Figura \ref{fig:alcance}) \\ \hline
+\end{tabular}
+\par\smallskip Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+Na parte quantitativa, as métricas definidas na Seção \ref{sec:avaliacao} foram obtidas por três scripts de medição que acompanham o projeto (\texttt{testes/medir\_convergencia.gd}, \texttt{testes/medir\_artigo.gd} e \texttt{testes/medir\_alcance.gd}), executados em uma única máquina, com processador Intel Core i5-1135G7, 16 GB de RAM, sistema operacional Fedora Linux 43 e Godot Engine 4.6.2. Como usam sementes fixas, eles repetem os mesmos números enquanto o gerador não mudar. A Tabela \ref{tab:metricas} resume os resultados.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Resumo das métricas de avaliação do protótipo.}
+\label{tab:metricas}
+\vspace{0.15cm}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{10.3cm}|}
+\hline
+\textbf{Métrica} & \textbf{Resultado} \\ \hline
+Desempenho Computacional & Gerar uma sala, com os 15 candidatos, leva em média 58 ms, e a mais lenta das 350 salas levou 87 ms, tempo coberto pela transição entre salas, de cerca de 1,15 s. Montar o grafo da masmorra leva menos de 1 ms. Os tempos variam alguns milissegundos entre execuções. \\ \hline
+Navegabilidade Estrutural & Nas 350 salas de 25 masmorras, com todos os biomas e formatos, nenhuma saída ficou inalcançável e toda a área livre de cada sala era acessível. Todas as salas foram alcançadas a partir da entrada, e cada masmorra teve exatamente uma sala final. \\ \hline
+Variedade e Consistência & Nas 350 salas, a densidade de obstáculos variou de 3,7\% a 18,4\% e a proporção de terra, de 3,5\% a 83\% (Figura \ref{fig:alcance}). Nenhuma das 1.937 entidades nasceu sob as copas, e nenhuma arma é superior a outra em todos os atributos. \\ \hline
+Aprovação por Candidato & Em 400 salas com duas a quatro saídas, 97,6\% dos 6.000 candidatos atenderam a todas as regras obrigatórias. O único problema dos reprovados foi a falta de árvores. \\ \hline
+Convergência por Sala & Nas mesmas 400 salas, o mapa escolhido atendeu a todas as regras em 100\% delas. \\ \hline
+\end{tabular}
+\par\smallskip Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+Esses números mostram que a alta taxa de aprovação vem principalmente das regras usadas na construção do terreno, como a trilha protegida diante das saídas e a exigência de que pedras e arbustos fiquem junto à grama. Como essas regras já evitam os defeitos mais graves, quase todo candidato gerado é válido, de modo que a escolha entre os 15 candidatos serve sobretudo para melhorar a qualidade da sala, selecionando aquela com mais árvores, pedras e arbustos dentro dos limites. Se cada candidato é válido com probabilidade $p = 0{,}976$, a chance de que ao menos um entre $k$ candidatos seja válido é $1-(1-p)^k$, o que dá 99,9\% já com dois candidatos.
+
+Como mostra a Figura \ref{fig:candidatos}, a nota média do mapa escolhido subiu de 46 para 109 entre 1 e 5 candidatos e passou a crescer pouco depois disso (120 com 15 e 129 com 50), enquanto o tempo de geração crescia na mesma proporção do número de candidatos, de 4 para 204 ms. Com um único candidato, a nota média fica baixa e muito dispersa (desvio padrão de 211), porque as poucas salas inviáveis recebem uma penalidade alta e puxam a média para baixo; considerando apenas as salas viáveis, a média seria de 89. Com 15 candidatos, o desvio padrão cai para 9,2, e passar de 15 para 50 candidatos aumenta a nota em 8,8 pontos, menos que um desvio padrão, em troca de 3,3 vezes mais tempo. Por isso, 15 candidatos foram escolhidos como ponto de equilíbrio.
+
+Os cerca de 61 ms de uma sala com 15 candidatos são aceitáveis para o jogo, pois a geração acontece com a tela escura, durante a transição entre salas, que escurece a tela em 0,45 s, a mantém escura por 0,25 s e a clareia em mais 0,45 s. Por isso, não foi necessário otimizar o gerador. Os tempos variam um pouco entre execuções na mesma máquina (de 61 a 68 ms para 15 candidatos), enquanto as notas, por usarem sementes fixas, se repetem exatamente.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/candidatos.png}
+    \caption{Nota média do mapa escolhido, com barras de um desvio padrão, e tempo por sala conforme o número de candidatos, em 400 salas retangulares da clareira com quatro saídas. Em destaque, os 15 candidatos usados no protótipo. O tempo cresce em linha reta, cerca de 4 ms por candidato.}
+    {Fonte: Elaborado pelo autor (2026).}
+    \label{fig:candidatos}
+\end{figure}
+
+As medições de aprovação também foram feitas separadamente para cada um dos cinco biomas e dos três formatos recortados (L, T e Cruz), com 400 salas em cada configuração. Nos formatos recortados, a proporção de candidatos aprovados foi um pouco menor, pois sobra menos espaço para as árvores, mas, ainda assim, todas as salas terminaram com um mapa válido. Os números completos de cada configuração e o tempo gasto em cada etapa da geração estão no GDD (Apêndice \ref{ap:gdd}).
+
+Para ver o quanto as salas variam, cada sala das 25 masmorras foi medida em duas características, a densidade de obstáculos e a proporção de terra, e cada ponto da Figura \ref{fig:alcance} representa uma sala. Cada bioma ocupa uma região própria. O Cerrado Seco tem muito mais terra (mediana de 74\%), o Pântano tem menos (23\%) e, junto com o Bosque Nevado, chega às maiores densidades de obstáculos, enquanto a Clareira e o Bosque de Outono ficam no meio.
+
+Essa mesma medição, porém, revelou uma limitação do gerador. Nas 253 salas com duas saídas ou mais, o caminho mais curto entre duas saídas se mostrou quase sempre reto, com uma razão mediana de 1,00 em relação à distância em linha reta e máxima de 1,25, o que se explica pela posição das saídas, sempre no centro de cada parede, e pelo pequeno número de obstáculos sólidos, já que as árvores só bloqueiam o tronco e os limites da função de aptidão mantêm poucas pedras e arbustos. Ou seja, as salas variam em aparência e em quantidade de obstáculos, mas pouco no desafio de navegação que oferecem ao jogador, e a função de aptidão não percebe essa diferença, como mostra o experimento a seguir.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/alcance_expressivo.png}
+    \caption{Variedade das salas geradas: densidade de obstáculos e proporção de terra de cada uma das 350 salas das 25 masmorras, por bioma. Cada ponto é uma sala.}
+    {Fonte: Elaborado pelo autor (2026).}
+    \label{fig:alcance}
+\end{figure}
+
+Para verificar o que a nota realmente mede, foram desenhados à mão dez mapas, mostrados na Figura \ref{fig:mapas_manuais}, e avaliados pela mesma função de aptidão (\texttt{testes/avaliar\_mapas\_manuais.gd}). Os dois mapas com defeito foram reprovados como esperado: o mapa sem árvores recebeu $-984$, e o mapa com um lago fechando a saída sul, $-4.887$. Entre os oito mapas válidos, porém, a nota acompanhou apenas a quantidade de árvores e de pedras. O mapa 8, com os mesmos objetos do mapa 1 enfileirados, recebeu a mesma nota (121), e a trilha em zigue-zague, único mapa com um caminho de fato sinuoso (razão de 2,42 em relação à linha reta), ficou com a nota mais baixa entre os válidos (98), enquanto os bosques nos cantos, com caminho reto, chegaram à nota máxima (144). Comparados às salas geradas pelo jogo nas mesmas condições (Clareira, retângulo e quatro saídas), cuja nota média com 15 candidatos foi de 119,8, entre 91 e 142, os mapas desenhados à mão ficaram na mesma faixa, de 98 a 144, embora tenham sido feitos com cuidado para serem interessantes de percorrer. Assim, a função de aptidão é necessária, pois rejeita os mapas quebrados e regula as quantidades, mas não é suficiente para avaliar a distribuição dos obstáculos nem o desafio de navegação.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/mapas_manuais.png}
+    \caption{Os dez mapas desenhados à mão e a nota que cada um recebeu da função de aptidão. Os mapas 9 e 10 têm defeitos propositais (sem árvores e com a saída sul bloqueada por um lago).}
+    {Fonte: Elaborado pelo autor (2026).}
+    \label{fig:mapas_manuais}
+\end{figure}
+
+Também foi medido como o tempo de geração cresce com o tamanho da sala (\texttt{testes/medir\_tamanho.gd}, com 30 salas por tamanho e 15 candidatos). Ao dobrar as duas dimensões da grade, de 40 por 25 para 80 por 50 células, a área quadruplica, e o tempo passou de 70 para 338 ms, ou 4,8 vezes. Com o quádruplo das dimensões (160 por 100), chegou a 1.375 ms, ou 19,6 vezes. O custo por célula ficou entre 4,7 e 5,7 µs, ou seja, o tempo cresce aproximadamente na proporção da área, um pouco acima dela, e salas muito maiores que a atual já não caberiam na transição sem alguma otimização.
+
+Esses resultados também reforçam a comparação com os algoritmos evolutivos discutida nas Seções \ref{sec:evolutiva} e \ref{sec:justificativa}. Com 97,6\% dos candidatos viáveis, dois candidatos já bastam para garantir uma sala válida em 99,9\% dos casos, e a nota ganha menos de um desvio padrão entre 15 e 50 candidatos. Além disso, como os mapas desenhados à mão mostram, uma nota maior não significa uma sala melhor desenhada. Um Algoritmo Genético otimizaria com mais força essa mesma nota, o que traria pouco ganho real em troca de maior tempo de processamento e de uma execução mais difícil de acompanhar visualmente no Modo Observador. Para melhorar as salas, o caminho seria mudar o que a nota mede, e não a forma de buscá-la.
+
+\FloatBarrier
+
+\section{Considerações Finais} \label{sec:conclusao}
+
+Este trabalho teve como objetivo desenvolver e analisar um protótipo de jogo 2D na Godot Engine que funcionasse tanto como um \textit{Dungeon Crawler} jogável quanto como um guia prático de algoritmos de PCG. A proposta partiu da dificuldade de compreender regras procedurais quando elas são vistas apenas como números no código, sem ligação direta com o espaço da fase, e, com o Modo Observador, que mostra a disputa entre candidatos, a construção passo a passo do mapa e as anotações sobre o terreno, foi possível tornar visíveis as decisões de cada etapa da geração. O manual do código, por sua vez, complementa essa visualização, indicando o que alterar para mudar o resultado.
+
+A Tabela \ref{tab:objetivos} relaciona cada objetivo específico ao resultado obtido.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Objetivos específicos e resultados obtidos.}
+\label{tab:objetivos}
+\vspace{0.15cm}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{7.2cm}|>{\raggedright\arraybackslash}p{1.6cm}|}
+\hline
+\textbf{Objetivo específico} & \textbf{Resultado} & \textbf{Seção} \\ \hline
+Verificar se o Simplex Noise, com regras de construção e Gerar-e-Testar, produz salas válidas no tempo de uma troca de sala & Atendido: 97,6\% dos candidatos e 100\% das salas válidos; cerca de 60 ms por sala, com a tela escura durante a transição & \ref{sec:metricas} \\ \hline
+Garantir que a masmorra ligue a entrada a todas as salas e defina a progressão & Atendido: todas as salas alcançadas nas 25 masmorras, com exatamente uma sala final; a profundidade define inimigos, itens e cores & \ref{sec:arquitetura} \\ \hline
+Tornar o processo de geração visível e controlável & Atendido: o Modo Observador mostra a disputa, a construção e as entidades, com pausa, velocidade e passo a passo & \ref{sec:observador} \\ \hline
+Documentar o efeito de cada parâmetro & Atendido: manual com o efeito medido de cada valor e uma ferramenta para o leitor medir as próprias mudanças & \ref{sec:manual} \\ \hline
+Avaliar validade, desempenho, navegabilidade e variedade & Atendido, com a limitação de que o caminho entre as saídas é quase sempre reto e de que a nota não avalia a distribuição dos obstáculos & \ref{sec:metricas} \\ \hline
+\end{tabular}
+\par\smallskip Fonte: Elaborado pelo autor (2026).
+\end{table}
+
+Os testes também mostraram que boa parte da qualidade das salas vem das regras de construção, e não somente da busca, cabendo ao Gerar-e-Testar escolher, entre mapas quase sempre válidos, o mais equilibrado, dentro do tempo da troca de salas. A avaliação de mapas desenhados à mão mostrou ainda que a função de aptidão separa bem os mapas quebrados dos jogáveis, mas não distingue uma boa distribuição de obstáculos de uma ruim.
+
+Tecnicamente, o projeto mostrou como diferentes algoritmos precisam trabalhar juntos para formar uma fase completa, em que o Simplex Noise cria a base do terreno, o \textit{autotiling} corrige o encaixe visual das bordas, a BFS confirma que não há áreas isoladas e mede a profundidade das salas, e o A* orienta a perseguição dos inimigos.
+
+Este trabalho possui limitações que delimitam o alcance de suas conclusões. A inspeção heurística foi conduzida por um único avaliador, o próprio autor, o que tende a deixar passar problemas que outros avaliadores encontrariam. O gerador também varia pouco o desafio de navegação, já que o caminho entre as saídas é quase sempre reto, e a função de aptidão mede apenas quantidades, sem avaliar a distribuição dos obstáculos. Os tempos foram medidos em uma única máquina. Além disso, o efeito didático do guia (o Modo Observador e o manual) não foi medido. O trabalho demonstra que o processo de geração se tornou visível e controlável e que o manual descreve corretamente o gerador, mas não que isso melhora o aprendizado, o que a literatura indica depender do engajamento ativo do estudante \cite{hundhausen2002metastudy}. Por isso, essa verificação é o primeiro dos trabalhos futuros propostos.
+
+Como trabalhos futuros, propõem-se seis extensões diretas a partir da base construída: (i) aplicar o guia (o Modo Observador e o manual) em sala de aula, com estudantes de programação e desenvolvimento de jogos, para avaliar na prática o seu efeito sobre o aprendizado dos algoritmos; (ii) adicionar outros métodos de geração, como o \textit{Wave Function Collapse} (WFC), permitindo compará-los na mesma interface; (iii) ajustar a função de aptidão durante a partida conforme o desempenho do jogador; (iv) reintroduzir um Painel de Laboratório, prototipado e retirado desta versão, no qual o estudante altera os parâmetros da geração e vê a sala regerada na hora, o que também exigiria avaliar seu efeito no aprendizado; (v) variar o traçado das trilhas protegidas e a posição das saídas, por exemplo curvando as trilhas com o próprio ruído, para aumentar o desafio de navegação; e (vi) acrescentar à função de aptidão termos que avaliem a distribuição dos obstáculos e penalizem os caminhos retos entre as saídas, medidos pela mesma razão usada neste trabalho, para que a nota passe a refletir o desafio de navegação.
+
+\section*{Declaração de Uso de Inteligência Artificial}
+
+No desenvolvimento, foi utilizada uma ferramenta de inteligência artificial generativa, o assistente Claude (Anthropic), como apoio à programação, aos testes, à documentação e à revisão do texto. A concepção do jogo, a escolha das técnicas e as decisões de projeto são do autor. Todos os números apresentados foram medidos no próprio protótipo por scripts com sementes fixas (Seção \ref{sec:metricas}), que podem ser executados novamente, e o autor revisou todo o conteúdo e responde por ele.
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\clearpage
+\appendix
+
+% O aviso vai em página PRÓPRIA: o pagecommand desenha POR CIMA da página
+% incluída, e a capa do GDD revisado não tem espaço em branco para acomodá-lo.
+\section{Game Design Document (GDD)}\label{ap:gdd}
+
+O documento reproduzido a seguir é a revisão 3 do GDD, alinhada ao protótipo implementado. Além das mecânicas e das tabelas de atributos, ele reúne o estado final de implementação, as métricas completas medidas no protótipo e os detalhes técnicos da geração que, por brevidade, não constam no corpo do artigo, como os valores da função de aptidão, o custo dos caminhos dos inimigos e o funcionamento do \textit{autotiling}. Suas figuras e tabelas estão numeradas com o prefixo ``A'' (Figura A.1, Tabela A.1 etc.) para não colidirem com a numeração do artigo principal.
+
+As diferenças em relação à revisão 1, incluída na versão de qualificação deste trabalho, estão registradas na Seção 1.5 do próprio GDD.
+
+\clearpage
+
+\includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{GDD_Dungeon_Procedural_TCC.pdf}
+
+\section{Manual do Código}\label{ap:manual}
+
+O documento a seguir é o manual que acompanha o código do protótipo (pasta \texttt{docs/manual} do repositório). Ele é a parte de guia do projeto: explica, capítulo a capítulo, como uma sala é gerada, quais valores podem ser alterados em cada parte do gerador e o que acontece no jogo quando se altera cada um, e termina com exercícios que trazem o resultado esperado. A referência função por função, citada no texto, não foi reproduzida aqui: ela fica no repositório, ao lado do código que descreve. Suas figuras estão numeradas com o prefixo ``B''.
+
+Os números do manual foram obtidos com a ferramenta de experimentos do projeto em uma amostra de 60 salas (sementes 5000 a 5059), escolhida para que cada experimento rode em poucos segundos e o leitor possa repeti-lo enquanto estuda. Por isso, eles diferem um pouco das medições com 400 salas do Apêndice \ref{ap:gdd}, que são as usadas nos resultados deste artigo. A maior diferença está na nota média com um único candidato (16,8 no manual e 46,3 no GDD): como cada sala inviável recebe uma penalidade de $-1.000$, essa média depende muito de quantas salas inviáveis caem na amostra (4 de 60 em um caso e 16 de 400 no outro).
+
+\clearpage
+
+\includepdf[pages=-, pagecommand={\thispagestyle{empty}}]{Manual_do_Codigo.pdf}
+
+\end{document}
