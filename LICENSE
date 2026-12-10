@@ -14,6 +14,8 @@ Este repositório reúne material sob licenças diferentes:
    arte/LICENCA_*.txt, em LICENCA_ASSETS_VelmoraRealms.pdf e na seção
    "Créditos de arte" do README. As capturas de tela do jogo, inclusive as
    usadas na documentação, contêm essas artes e seguem as mesmas licenças.
+   Exceção: arte/barra_vazia.png é arte própria, gerada por
+   ferramentas/desenhar_barra_vida.py, e segue a CC BY 4.0 do item 2.
 
 --------------------------------------------------------------------------------
 

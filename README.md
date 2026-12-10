@@ -10,9 +10,25 @@ como matrizes num console. É por isso que ele tem um Modo Observador (com
 decomposição algébrica da função de aptidão e gráfico de convergência ao vivo), e
 é por isso que quase toda constante que governa a geração está exposta e comentada.
 
-> **Bifurcação do repositório (`master` vs. `jogo-completo`):**
-> - **`master` (esta branch):** focada estritamente nos conceitos matemáticos, algoritmos e validação científica de **PCG** para o TCC (Simplex Noise + *Thresholding*, busca *Generate-and-Test* com decomposição termo a termo da função de aptidão $F(M)$, Teoria dos Grafos com `AStar2D` e BFS, *Blob Autotiling* canônico de 47 peças e Reserva Espacial).
-> - **`jogo-completo` (`git checkout jogo-completo`):** preserva a versão expandida como *Action-RPG* completo (sistema de 4 magias elementais e mana, combos de 3 golpes com *finishers* especiais e 18 variantes de afinidade de armas).
+![O jogo em execução](Latex/figuras/tela_jogo.png)
+
+## Jogar
+
+Baixe o executável do seu sistema (Windows, Linux ou macOS) na página de
+[Releases](https://github.com/AdrielSGarcia/IFPR-TCC-GODOT/releases/latest). Não é
+preciso instalar a Godot. Na tela inicial, escolha entre o **Modo Jogo** e o
+**Modo Observador**, que mostra a geração passo a passo.
+
+![O Modo Observador](Latex/figuras/tela_observador.png)
+
+## O trabalho
+
+- **Artigo:** [`Latex/sbc-template.pdf`](Latex/sbc-template.pdf)
+- **Manual do código:** [`docs/manual/`](docs/manual/README.md), o guia para entender e alterar o gerador
+- **GDD:** [`Latex/GDD_Dungeon_Procedural_TCC.pdf`](Latex/GDD_Dungeon_Procedural_TCC.pdf)
+
+Autor: Adriel Soares Garcia · Orientador: Prof. Edmar A. Bellorini ·
+Instituto Federal do Paraná (IFPR), Campus Cascavel, 2026.
 
 ---
 
@@ -377,7 +393,7 @@ licenças: cada uma segue a licença do seu autor, listada abaixo. Detalhes em
 | Inimigos regulares e chefes *Titã de Magma* / *Devorador Abissal* (`arte/inimigo_*.png`) | CraftPix — *Free Field Enemies*, *Free Top-Down Hunt Animals* e *Free Slime Mobs* | CraftPix Freebie License (uso livre ilimitado) — ver `arte/LICENCA_CraftPix.txt` |
 | Frascos base (`pocoes.png`) | Artisan of Artifacts — Velmora Realms Free | ver `LICENCA_ASSETS_VelmoraRealms.pdf` |
 | Biomas (`arte/biomas/*/`) | Recoloridos por `ferramentas/montar_biomas.py` a partir do terreno e da vegetação acima | Herdam a licença de cada original |
-| Barra de vida (`arte/barra_vazia.png`, derivada de `MediavelFree.png`) | **origem não identificada** | **pendente** |
+| Moldura da barra de vida (`arte/barra_vazia.png`) | Arte própria, desenhada por `ferramentas/desenhar_barra_vida.py` | Licença do projeto (CC BY 4.0) |
 
 ---
 
@@ -421,7 +437,6 @@ automatizada da engine em modo *headless*:
 
 **Pendências conhecidas:**
 
-1. **Moldura da barra de vida**: `arte/barra_vazia.png` (derivada de `Sprites/MediavelFree.png`) não veio com arquivo de licença identificado. Todas as demais artes de cenário, vegetação, água, armas, itens, magias, inimigos e chefes já estão integralmente documentadas nos arquivos `arte/LICENCA_*.txt`.
-2. A licença do FoxCharacter é uma declaração do autor num **comentário** da
+1. A licença do FoxCharacter é uma declaração do autor num **comentário** da
    página do itch.io. Vale guardar uma captura de tela dela antes da entrega
    (ver `arte/LICENCA_FoxCharacter.txt`).

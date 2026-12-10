@@ -10,6 +10,7 @@
 % \usepackage[latin1]{inputenc}     
 \usepackage{pdfpages}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Um Protótipo de Jogo 2D como Guia Prático para o Desenvolvimento com Geração Procedural de Conteúdo}, pdfauthor={Adriel Soares Garcia}, pdfsubject={Trabalho de Conclusão de Curso - IFPR Campus Cascavel}, pdfkeywords={Geração Procedural de Conteúdo, Simplex Noise, Gerar-e-Testar, Godot}}
 
 % Citação com os autores já escritos no texto: "Santos e Ferreira [2021]",
 % como no modelo da SBC, sem repetir os nomes entre colchetes.
@@ -570,7 +571,7 @@ As diferenças em relação à revisão 1, incluída na versão de qualificaçã
 
 \section{Manual do Código}\label{ap:manual}
 
-O documento a seguir é o manual que acompanha o código do protótipo (pasta \texttt{docs/manual} do repositório). Ele é a parte de guia do projeto: explica, capítulo a capítulo, como uma sala é gerada, quais valores podem ser alterados em cada parte do gerador e o que acontece no jogo quando se altera cada um, e termina com exercícios que trazem o resultado esperado. A referência função por função, citada no texto, não foi reproduzida aqui: ela fica no repositório, ao lado do código que descreve. Suas figuras estão numeradas com o prefixo ``B''.
+O documento a seguir é o manual que acompanha o código do protótipo (pasta \texttt{docs/manual} do repositório, disponível em \url{https://github.com/AdrielSGarcia/IFPR-TCC-GODOT}). Ele é a parte de guia do projeto: explica, capítulo a capítulo, como uma sala é gerada, quais valores podem ser alterados em cada parte do gerador e o que acontece no jogo quando se altera cada um, e termina com exercícios que trazem o resultado esperado. A referência função por função, citada no texto, não foi reproduzida aqui: ela fica no repositório, ao lado do código que descreve. Suas figuras estão numeradas com o prefixo ``B''.
 
 Os números do manual foram obtidos com a ferramenta de experimentos do projeto em uma amostra de 60 salas (sementes 5000 a 5059), escolhida para que cada experimento rode em poucos segundos e o leitor possa repeti-lo enquanto estuda. Por isso, eles diferem um pouco das medições com 400 salas do Apêndice \ref{ap:gdd}, que são as usadas nos resultados deste artigo. A maior diferença está na nota média com um único candidato (16,8 no manual e 46,3 no GDD): como cada sala inviável recebe uma penalidade de $-1.000$, essa média depende muito de quantas salas inviáveis caem na amostra (4 de 60 em um caso e 16 de 400 no outro).
 

@@ -37,7 +37,9 @@
 >    a5c109e afirmou que não restava ShareAlike no projeto. Restava, na fonte — mas
 >    só obriga quem a modifica, o que este projeto não faz.)
 > 3. Sem origem identificada: `Top-down_Tileset_32x32.png` (vegetação) e
->    `MediavelFree.png` (barra de vida). Pendentes.
+>    `MediavelFree.png` (barra de vida). Resolvido: o tileset está coberto por
+>    `arte/LICENCA_Vegetacao_Cainos_MysticWoods.txt`, e a barra de vida foi
+>    redesenhada como arte própria (`ferramentas/desenhar_barra_vida.py`).
 
 Documento de trabalho para a atualização de `sbc-template.tex`.
 Base de comparação: `Latex/sbc-template.pdf` (18 páginas, versão da qualificação).
