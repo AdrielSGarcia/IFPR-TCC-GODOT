@@ -358,6 +358,13 @@ baixa um Chromium de ~650 MB para `~/.cache/puppeteer` na primeira execução.
 
 ---
 
+## Licença
+
+O código é distribuído sob a licença MIT e a documentação escrita pelo autor,
+sob a CC BY 4.0. As artes e a fonte de terceiros **não** fazem parte dessas
+licenças: cada uma segue a licença do seu autor, listada abaixo. Detalhes em
+[`LICENSE`](LICENSE).
+
 ## Créditos de arte
 
 | Arte | Autor | Licença |

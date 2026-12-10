@@ -1,0 +1,40 @@
+Este repositório reúne material sob licenças diferentes:
+
+1. Código-fonte (arquivos .gd, .tscn, .tres, .py, .js, .sh e demais scripts):
+   licença MIT, reproduzida abaixo.
+
+2. Documentação escrita pelo autor (artigo, manual do código, GDD e figuras
+   elaboradas pelo autor, nas pastas docs/ e Latex/): Creative Commons
+   Atribuição 4.0 Internacional (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/deed.pt_BR
+
+3. Artes e fonte de terceiros (pasta arte/ e os arquivos pocoes.png e
+   Top-down_Tileset_32x32.png): NÃO estão sob a licença MIT nem sob a CC BY 4.0.
+   Cada pacote mantém a licença do seu autor, registrada nos arquivos
+   arte/LICENCA_*.txt, em LICENCA_ASSETS_VelmoraRealms.pdf e na seção
+   "Créditos de arte" do README. As capturas de tela do jogo, inclusive as
+   usadas na documentação, contêm essas artes e seguem as mesmas licenças.
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Adriel Soares Garcia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
